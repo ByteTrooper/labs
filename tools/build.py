@@ -142,8 +142,8 @@ def build_fixline():
     <div class="m">{esc(j['company'])} / {j['findings']} rules fired / biggest costs {j['penalty']} points</div>
     <p style="margin:10px 0 4px"><b>{esc(j['reason'])}</b></p>
     <div class="quote">from the posting: {esc(j['jd_quote'])}</div>
-    <div class="fix">Line to add: {esc(j['fix'])}</div>
-    <div class="m">On this resume: {esc(j['resume_evidence'])} Adding that line moves the score to {j['score_after']}.</div>
+    <div class="fix">The fix: {esc(j['fix'])}</div>
+    <div class="m">On this resume: {esc(j['resume_evidence'])} Applying it moves the score to {j['score_after']}.</div>
   </div>""")
     body = f"""
   <h1>One line, and the rule it removes.</h1>
