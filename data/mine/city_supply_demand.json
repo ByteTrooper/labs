@@ -1,0 +1,66 @@
+{
+ "row_count": 12,
+ "truncated": false,
+ "rows": [
+  {
+   "city": "Bengaluru / Bangalore",
+   "active_jobs": 31942,
+   "candidates_wanting": 49694
+  },
+  {
+   "city": "Hyderabad",
+   "active_jobs": 15450,
+   "candidates_wanting": 32265
+  },
+  {
+   "city": "Pune",
+   "active_jobs": 12149,
+   "candidates_wanting": 29057
+  },
+  {
+   "city": "Gurgaon",
+   "active_jobs": 7260,
+   "candidates_wanting": 21367
+  },
+  {
+   "city": "Mumbai",
+   "active_jobs": 7316,
+   "candidates_wanting": 19827
+  },
+  {
+   "city": "Delhi",
+   "active_jobs": 1218,
+   "candidates_wanting": 19577
+  },
+  {
+   "city": "Chennai",
+   "active_jobs": 8702,
+   "candidates_wanting": 18678
+  },
+  {
+   "city": "Noida",
+   "active_jobs": 5002,
+   "candidates_wanting": 14580
+  },
+  {
+   "city": "Anywhere",
+   "active_jobs": 0,
+   "candidates_wanting": 14245
+  },
+  {
+   "city": "Ahmedabad",
+   "active_jobs": 1785,
+   "candidates_wanting": 4093
+  },
+  {
+   "city": "Kolkata",
+   "active_jobs": 1017,
+   "candidates_wanting": 3489
+  },
+  {
+   "city": "Chandigarh",
+   "active_jobs": 418,
+   "candidates_wanting": 2698
+  }
+ ]
+}

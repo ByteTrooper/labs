@@ -1,0 +1,41 @@
+{
+ "row_count": 5,
+ "truncated": false,
+ "rows": [
+  {
+   "band": "a_0_1",
+   "jobs": 2090,
+   "avg_min_lpa": 10.1,
+   "avg_max_lpa": 17,
+   "avg_apps": 96.5
+  },
+  {
+   "band": "b_2_3",
+   "jobs": 17137,
+   "avg_min_lpa": 12.6,
+   "avg_max_lpa": 20.9,
+   "avg_apps": 21.4
+  },
+  {
+   "band": "c_4_5",
+   "jobs": 32011,
+   "avg_min_lpa": 16.5,
+   "avg_max_lpa": 26.8,
+   "avg_apps": 7.7
+  },
+  {
+   "band": "d_6_8",
+   "jobs": 27416,
+   "avg_min_lpa": 23,
+   "avg_max_lpa": 34.3,
+   "avg_apps": 5.3
+  },
+  {
+   "band": "e_9_plus",
+   "jobs": 13829,
+   "avg_min_lpa": 34.8,
+   "avg_max_lpa": 48.8,
+   "avg_apps": 6.3
+  }
+ ]
+}

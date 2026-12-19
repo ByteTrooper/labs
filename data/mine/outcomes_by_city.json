@@ -1,0 +1,118 @@
+{
+ "row_count": 14,
+ "truncated": false,
+ "rows": [
+  {
+   "city": "Bengaluru / Bangalore",
+   "jobs": 34153,
+   "applications": 543149,
+   "shortlisted": 9315,
+   "shortlist_pct": 1.71,
+   "touched_pct": 16.7
+  },
+  {
+   "city": "Gurgaon",
+   "jobs": 8764,
+   "applications": 185725,
+   "shortlisted": 1939,
+   "shortlist_pct": 1.04,
+   "touched_pct": 15.1
+  },
+  {
+   "city": "Hyderabad",
+   "jobs": 15503,
+   "applications": 179711,
+   "shortlisted": 3730,
+   "shortlist_pct": 2.08,
+   "touched_pct": 19.1
+  },
+  {
+   "city": "Pune",
+   "jobs": 12379,
+   "applications": 161825,
+   "shortlisted": 9309,
+   "shortlist_pct": 5.75,
+   "touched_pct": 25.3
+  },
+  {
+   "city": "Mumbai",
+   "jobs": 7941,
+   "applications": 148849,
+   "shortlisted": 6853,
+   "shortlist_pct": 4.6,
+   "touched_pct": 30.8
+  },
+  {
+   "city": "Anywhere in India/Multiple Locations",
+   "jobs": 9283,
+   "applications": 110660,
+   "shortlisted": 2781,
+   "shortlist_pct": 2.51,
+   "touched_pct": 26.6
+  },
+  {
+   "city": "Chennai",
+   "jobs": 8719,
+   "applications": 103190,
+   "shortlisted": 547,
+   "shortlist_pct": 0.53,
+   "touched_pct": 22.8
+  },
+  {
+   "city": "Noida",
+   "jobs": 5588,
+   "applications": 86155,
+   "shortlisted": 632,
+   "shortlist_pct": 0.73,
+   "touched_pct": 16.5
+  },
+  {
+   "city": "Delhi NCR",
+   "jobs": 2466,
+   "applications": 52384,
+   "shortlisted": 2051,
+   "shortlist_pct": 3.92,
+   "touched_pct": 27.2
+  },
+  {
+   "city": "Others",
+   "jobs": 4767,
+   "applications": 46074,
+   "shortlisted": 168,
+   "shortlist_pct": 0.36,
+   "touched_pct": 11.9
+  },
+  {
+   "city": "Ahmedabad",
+   "jobs": 2123,
+   "applications": 28361,
+   "shortlisted": 210,
+   "shortlist_pct": 0.74,
+   "touched_pct": 37.1
+  },
+  {
+   "city": "Navi Mumbai",
+   "jobs": 1148,
+   "applications": 28109,
+   "shortlisted": 445,
+   "shortlist_pct": 1.58,
+   "touched_pct": 50
+  },
+  {
+   "city": "Delhi",
+   "jobs": 1402,
+   "applications": 24723,
+   "shortlisted": 333,
+   "shortlist_pct": 1.35,
+   "touched_pct": 14.7
+  },
+  {
+   "city": "Kolkata",
+   "jobs": 1041,
+   "applications": 23921,
+   "shortlisted": 75,
+   "shortlist_pct": 0.31,
+   "touched_pct": 61.9
+  }
+ ]
+}

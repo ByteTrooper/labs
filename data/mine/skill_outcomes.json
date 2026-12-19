@@ -1,0 +1,132 @@
+{
+ "row_count": 18,
+ "truncated": false,
+ "rows": [
+  {
+   "skill": "ORM",
+   "jobs": 921,
+   "applications": 17632,
+   "shortlisted": 4364,
+   "shortlist_pct": 24.75
+  },
+  {
+   "skill": "C",
+   "jobs": 1333,
+   "applications": 14213,
+   "shortlisted": 2735,
+   "shortlist_pct": 19.24
+  },
+  {
+   "skill": "Database Design",
+   "jobs": 694,
+   "applications": 8532,
+   "shortlisted": 1320,
+   "shortlist_pct": 15.47
+  },
+  {
+   "skill": "C++",
+   "jobs": 2607,
+   "applications": 36743,
+   "shortlisted": 5428,
+   "shortlist_pct": 14.77
+  },
+  {
+   "skill": "Ruby on Rails",
+   "jobs": 510,
+   "applications": 10237,
+   "shortlisted": 1473,
+   "shortlist_pct": 14.39
+  },
+  {
+   "skill": "SDLC",
+   "jobs": 1713,
+   "applications": 27767,
+   "shortlisted": 3303,
+   "shortlist_pct": 11.9
+  },
+  {
+   "skill": "Git",
+   "jobs": 1079,
+   "applications": 20313,
+   "shortlisted": 1896,
+   "shortlist_pct": 9.33
+  },
+  {
+   "skill": "JPA",
+   "jobs": 832,
+   "applications": 15716,
+   "shortlisted": 1436,
+   "shortlist_pct": 9.14
+  },
+  {
+   "skill": "Hibernate",
+   "jobs": 1928,
+   "applications": 38172,
+   "shortlisted": 3486,
+   "shortlist_pct": 9.13
+  },
+  {
+   "skill": "PHP",
+   "jobs": 1658,
+   "applications": 24623,
+   "shortlisted": 2073,
+   "shortlist_pct": 8.42
+  },
+  {
+   "skill": "Linux",
+   "jobs": 3210,
+   "applications": 44726,
+   "shortlisted": 3261,
+   "shortlist_pct": 7.29
+  },
+  {
+   "skill": "Cloud Computing",
+   "jobs": 445,
+   "applications": 5180,
+   "shortlisted": 319,
+   "shortlist_pct": 6.16
+  },
+  {
+   "skill": "OOPS",
+   "jobs": 3240,
+   "applications": 55855,
+   "shortlisted": 3239,
+   "shortlist_pct": 5.8
+  },
+  {
+   "skill": "Linux OS",
+   "jobs": 541,
+   "applications": 6357,
+   "shortlisted": 324,
+   "shortlist_pct": 5.1
+  },
+  {
+   "skill": "Data Visualization Tools",
+   "jobs": 419,
+   "applications": 13202,
+   "shortlisted": 650,
+   "shortlist_pct": 4.92
+  },
+  {
+   "skill": "IT Infrastructure",
+   "jobs": 1832,
+   "applications": 17781,
+   "shortlisted": 837,
+   "shortlist_pct": 4.71
+  },
+  {
+   "skill": "MySQL",
+   "jobs": 4723,
+   "applications": 99538,
+   "shortlisted": 4623,
+   "shortlist_pct": 4.64
+  },
+  {
+   "skill": "Flask",
+   "jobs": 1970,
+   "applications": 34427,
+   "shortlisted": 1575,
+   "shortlist_pct": 4.57
+  }
+ ]
+}

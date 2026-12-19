@@ -1,0 +1,34 @@
+{
+ "row_count": 4,
+ "truncated": false,
+ "rows": [
+  {
+   "bucket": "a_1_50",
+   "applications": 858294,
+   "shortlisted": 7963,
+   "rejected": 57720,
+   "touched": 123761
+  },
+  {
+   "bucket": "b_51_200",
+   "applications": 366554,
+   "shortlisted": 4170,
+   "rejected": 26489,
+   "touched": 64468
+  },
+  {
+   "bucket": "c_201_1000",
+   "applications": 159772,
+   "shortlisted": 4507,
+   "rejected": 13553,
+   "touched": 53337
+  },
+  {
+   "bucket": "d_1000_plus",
+   "applications": 28384,
+   "shortlisted": 5504,
+   "rejected": 3318,
+   "touched": 15347
+  }
+ ]
+}

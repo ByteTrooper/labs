@@ -1,0 +1,86 @@
+{
+ "row_count": 20,
+ "truncated": false,
+ "rows": [
+  {
+   "skill": "Python",
+   "candidates": 28690
+  },
+  {
+   "skill": "SQL",
+   "candidates": 22128
+  },
+  {
+   "skill": "Java",
+   "candidates": 20726
+  },
+  {
+   "skill": "MySQL",
+   "candidates": 18529
+  },
+  {
+   "skill": "AWS",
+   "candidates": 10996
+  },
+  {
+   "skill": "MongoDB",
+   "candidates": 7951
+  },
+  {
+   "skill": "Node.js",
+   "candidates": 6994
+  },
+  {
+   "skill": "Machine Learning",
+   "candidates": 5399
+  },
+  {
+   "skill": "Docker",
+   "candidates": 4400
+  },
+  {
+   "skill": "React.js",
+   "candidates": 4270
+  },
+  {
+   "skill": "Artificial Intelligence",
+   "candidates": 2817
+  },
+  {
+   "skill": "Kubernetes",
+   "candidates": 2596
+  },
+  {
+   "skill": "Full Stack",
+   "candidates": 1382
+  },
+  {
+   "skill": "LLM",
+   "candidates": 899
+  },
+  {
+   "skill": "Generative AI",
+   "candidates": 795
+  },
+  {
+   "skill": "Snowflake",
+   "candidates": 487
+  },
+  {
+   "skill": "Microservices Architecture",
+   "candidates": 478
+  },
+  {
+   "skill": "RESTful API",
+   "candidates": 397
+  },
+  {
+   "skill": "Data Engineering",
+   "candidates": 268
+  },
+  {
+   "skill": "Backend Architecture",
+   "candidates": 100
+  }
+ ]
+}

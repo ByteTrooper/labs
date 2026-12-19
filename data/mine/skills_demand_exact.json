@@ -1,0 +1,82 @@
+{
+ "row_count": 19,
+ "truncated": false,
+ "rows": [
+  {
+   "skill": "Python",
+   "jobs": 23262
+  },
+  {
+   "skill": "SQL",
+   "jobs": 14165
+  },
+  {
+   "skill": "Java",
+   "jobs": 13262
+  },
+  {
+   "skill": "AWS",
+   "jobs": 11718
+  },
+  {
+   "skill": "Microservices Architecture",
+   "jobs": 9415
+  },
+  {
+   "skill": "React.js",
+   "jobs": 8778
+  },
+  {
+   "skill": "Full Stack",
+   "jobs": 8578
+  },
+  {
+   "skill": "RESTful API",
+   "jobs": 8352
+  },
+  {
+   "skill": "Artificial Intelligence",
+   "jobs": 7284
+  },
+  {
+   "skill": "Machine Learning",
+   "jobs": 6883
+  },
+  {
+   "skill": "Node.js",
+   "jobs": 5678
+  },
+  {
+   "skill": "Backend Architecture",
+   "jobs": 5662
+  },
+  {
+   "skill": "LLM",
+   "jobs": 5275
+  },
+  {
+   "skill": "Data Engineering",
+   "jobs": 5171
+  },
+  {
+   "skill": "Generative AI",
+   "jobs": 4351
+  },
+  {
+   "skill": "MySQL",
+   "jobs": 3876
+  },
+  {
+   "skill": "Kubernetes",
+   "jobs": 3452
+  },
+  {
+   "skill": "MongoDB",
+   "jobs": 3011
+  },
+  {
+   "skill": "Docker",
+   "jobs": 2421
+  }
+ ]
+}

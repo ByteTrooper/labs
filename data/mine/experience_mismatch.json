@@ -1,0 +1,12 @@
+{
+ "row_count": 1,
+ "truncated": false,
+ "rows": [
+  {
+   "avg_candidate_exp": 4.1,
+   "avg_job_min_exp": 5.9,
+   "candidates_under_3yrs": 50062,
+   "jobs_asking_3_or_less": 19909
+  }
+ ]
+}

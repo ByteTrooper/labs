@@ -1,0 +1,306 @@
+{
+ "row_count": 60,
+ "truncated": false,
+ "rows": [
+  {
+   "skill": "Python",
+   "jobs": 23262,
+   "applications": 360143
+  },
+  {
+   "skill": "SQL",
+   "jobs": 14165,
+   "applications": 214780
+  },
+  {
+   "skill": "Java",
+   "jobs": 13262,
+   "applications": 210031
+  },
+  {
+   "skill": "AWS",
+   "jobs": 11718,
+   "applications": 151542
+  },
+  {
+   "skill": "Javascript",
+   "jobs": 11365,
+   "applications": 205212
+  },
+  {
+   "skill": "Microservices Architecture",
+   "jobs": 9415,
+   "applications": 122147
+  },
+  {
+   "skill": "React.js",
+   "jobs": 8778,
+   "applications": 184520
+  },
+  {
+   "skill": "Full Stack",
+   "jobs": 8578,
+   "applications": 138550
+  },
+  {
+   "skill": "RESTful API",
+   "jobs": 8352,
+   "applications": 132558
+  },
+  {
+   "skill": "Artificial Intelligence",
+   "jobs": 7284,
+   "applications": 101511
+  },
+  {
+   "skill": "Azure",
+   "jobs": 6905,
+   "applications": 65171
+  },
+  {
+   "skill": "Machine Learning",
+   "jobs": 6883,
+   "applications": 97929
+  },
+  {
+   "skill": "Node.js",
+   "jobs": 5678,
+   "applications": 119494
+  },
+  {
+   "skill": "Backend Architecture",
+   "jobs": 5662,
+   "applications": 81963
+  },
+  {
+   "skill": ".Net",
+   "jobs": 5477,
+   "applications": 44396
+  },
+  {
+   "skill": "LLM",
+   "jobs": 5275,
+   "applications": 77081
+  },
+  {
+   "skill": "Cloud",
+   "jobs": 5255,
+   "applications": 58722
+  },
+  {
+   "skill": "Data Engineering",
+   "jobs": 5171,
+   "applications": 52891
+  },
+  {
+   "skill": "ETL",
+   "jobs": 4982,
+   "applications": 58360
+  },
+  {
+   "skill": "Spring Boot",
+   "jobs": 4928,
+   "applications": 77446
+  },
+  {
+   "skill": "C#",
+   "jobs": 4924,
+   "applications": 42198
+  },
+  {
+   "skill": "TypeScript",
+   "jobs": 4904,
+   "applications": 93504
+  },
+  {
+   "skill": "AngularJS",
+   "jobs": 4720,
+   "applications": 71807
+  },
+  {
+   "skill": "DevOps",
+   "jobs": 4554,
+   "applications": 61007
+  },
+  {
+   "skill": "Software Quality Assurance",
+   "jobs": 4387,
+   "applications": 87317
+  },
+  {
+   "skill": "Generative AI",
+   "jobs": 4351,
+   "applications": 64998
+  },
+  {
+   "skill": "REST API",
+   "jobs": 4337,
+   "applications": 60751
+  },
+  {
+   "skill": "Automation Testing",
+   "jobs": 4233,
+   "applications": 82383
+  },
+  {
+   "skill": "SAP Implementation",
+   "jobs": 4216,
+   "applications": 7089
+  },
+  {
+   "skill": "PostgreSQL",
+   "jobs": 4167,
+   "applications": 65328
+  },
+  {
+   "skill": "Testing",
+   "jobs": 4142,
+   "applications": 80332
+  },
+  {
+   "skill": "Data Modeling",
+   "jobs": 3903,
+   "applications": 48116
+  },
+  {
+   "skill": "MySQL",
+   "jobs": 3876,
+   "applications": 70144
+  },
+  {
+   "skill": "SQL Server",
+   "jobs": 3507,
+   "applications": 31785
+  },
+  {
+   "skill": "Kubernetes",
+   "jobs": 3452,
+   "applications": 45621
+  },
+  {
+   "skill": "Data Science",
+   "jobs": 3370,
+   "applications": 52204
+  },
+  {
+   "skill": "Data Analytics",
+   "jobs": 3290,
+   "applications": 68381
+  },
+  {
+   "skill": "Project Management",
+   "jobs": 3288,
+   "applications": 46614
+  },
+  {
+   "skill": "CI/CD Pipeline",
+   "jobs": 3228,
+   "applications": 39239
+  },
+  {
+   "skill": "NoSQL",
+   "jobs": 3192,
+   "applications": 52205
+  },
+  {
+   "skill": "SAP Support",
+   "jobs": 3112,
+   "applications": 5369
+  },
+  {
+   "skill": "Linux",
+   "jobs": 3111,
+   "applications": 34861
+  },
+  {
+   "skill": "S/4 HANA",
+   "jobs": 3092,
+   "applications": 5530
+  },
+  {
+   "skill": "Data Pipeline",
+   "jobs": 3065,
+   "applications": 31003
+  },
+  {
+   "skill": "MongoDB",
+   "jobs": 3011,
+   "applications": 61581
+  },
+  {
+   "skill": "OOPS",
+   "jobs": 2865,
+   "applications": 42989
+  },
+  {
+   "skill": "Google Cloud Platform",
+   "jobs": 2833,
+   "applications": 27780
+  },
+  {
+   "skill": "RAG",
+   "jobs": 2819,
+   "applications": 40951
+  },
+  {
+   "skill": "Solution Design",
+   "jobs": 2818,
+   "applications": 13870
+  },
+  {
+   "skill": "Distributed Systems",
+   "jobs": 2807,
+   "applications": 36207
+  },
+  {
+   "skill": "SAP Integration",
+   "jobs": 2766,
+   "applications": 4377
+  },
+  {
+   "skill": ".Net Core",
+   "jobs": 2727,
+   "applications": 23111
+  },
+  {
+   "skill": "Solution Architect",
+   "jobs": 2646,
+   "applications": 12629
+  },
+  {
+   "skill": "Agile",
+   "jobs": 2641,
+   "applications": 40118
+  },
+  {
+   "skill": "C++",
+   "jobs": 2625,
+   "applications": 27254
+  },
+  {
+   "skill": "Design Patterns",
+   "jobs": 2613,
+   "applications": 30033
+  },
+  {
+   "skill": "Data Warehousing",
+   "jobs": 2536,
+   "applications": 26994
+  },
+  {
+   "skill": "System Design",
+   "jobs": 2506,
+   "applications": 35371
+  },
+  {
+   "skill": "Selenium",
+   "jobs": 2451,
+   "applications": 53428
+  },
+  {
+   "skill": "Salesforce",
+   "jobs": 2439,
+   "applications": 8434
+  }
+ ]
+}

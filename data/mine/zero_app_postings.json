@@ -1,0 +1,30 @@
+{
+ "row_count": 4,
+ "truncated": false,
+ "rows": [
+  {
+   "age_bucket": "a_0_30d",
+   "jobs_with_zero": 415,
+   "avg_max_lpa": 37.2,
+   "avg_min_exp": 7.3
+  },
+  {
+   "age_bucket": "b_31_90d",
+   "jobs_with_zero": 390,
+   "avg_max_lpa": 38.5,
+   "avg_min_exp": 7.5
+  },
+  {
+   "age_bucket": "c_91_365d",
+   "jobs_with_zero": 3433,
+   "avg_max_lpa": 35.7,
+   "avg_min_exp": 7.2
+  },
+  {
+   "age_bucket": "d_over_365d",
+   "jobs_with_zero": 8337,
+   "avg_max_lpa": 29,
+   "avg_min_exp": 6.5
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "row_count": 4,
+ "truncated": false,
+ "rows": [
+  {
+   "size_band": "a_1_10",
+   "jobs": 90558,
+   "applications": 1218197,
+   "shortlist_pct": 1.74,
+   "touched_pct": 19.1
+  },
+  {
+   "size_band": "b_11_100",
+   "jobs": 9137,
+   "applications": 171885,
+   "shortlist_pct": 0.5,
+   "touched_pct": 12.8
+  },
+  {
+   "size_band": "c_101_1000",
+   "jobs": 967,
+   "applications": 19968,
+   "shortlist_pct": 0.52,
+   "touched_pct": 6.9
+  },
+  {
+   "size_band": "d_1001_10000",
+   "jobs": 208,
+   "applications": 2954,
+   "shortlist_pct": 0.51,
+   "touched_pct": 20.8
+  }
+ ]
+}

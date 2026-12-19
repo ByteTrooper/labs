@@ -1,0 +1,18 @@
+{
+ "row_count": 2,
+ "truncated": false,
+ "rows": [
+  {
+   "status": "active",
+   "jobs": 95715,
+   "disclosed": 92483,
+   "disclosed_pct": 96.6
+  },
+  {
+   "status": "closed",
+   "jobs": 29828,
+   "disclosed": 28031,
+   "disclosed_pct": 94
+  }
+ ]
+}

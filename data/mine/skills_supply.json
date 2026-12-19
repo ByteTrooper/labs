@@ -1,0 +1,246 @@
+{
+ "row_count": 60,
+ "truncated": false,
+ "rows": [
+  {
+   "skill": "Python",
+   "candidates": 28690
+  },
+  {
+   "skill": "Javascript",
+   "candidates": 22285
+  },
+  {
+   "skill": "SQL",
+   "candidates": 22128
+  },
+  {
+   "skill": "Java",
+   "candidates": 20726
+  },
+  {
+   "skill": "MySQL",
+   "candidates": 18529
+  },
+  {
+   "skill": "HTML",
+   "candidates": 16659
+  },
+  {
+   "skill": "CSS",
+   "candidates": 12844
+  },
+  {
+   "skill": "AWS",
+   "candidates": 10996
+  },
+  {
+   "skill": "MongoDB",
+   "candidates": 7951
+  },
+  {
+   "skill": "Node.js",
+   "candidates": 6994
+  },
+  {
+   "skill": "Excel",
+   "candidates": 6679
+  },
+  {
+   "skill": "Agile",
+   "candidates": 6403
+  },
+  {
+   "skill": "Jira",
+   "candidates": 6403
+  },
+  {
+   "skill": "OOPS",
+   "candidates": 5878
+  },
+  {
+   "skill": "Git",
+   "candidates": 5756
+  },
+  {
+   "skill": "PostgreSQL",
+   "candidates": 5621
+  },
+  {
+   "skill": "Machine Learning",
+   "candidates": 5399
+  },
+  {
+   "skill": "Linux",
+   "candidates": 5362
+  },
+  {
+   "skill": "Data Structure",
+   "candidates": 4999
+  },
+  {
+   "skill": "C++",
+   "candidates": 4981
+  },
+  {
+   "skill": "Docker",
+   "candidates": 4400
+  },
+  {
+   "skill": "Jenkins",
+   "candidates": 4304
+  },
+  {
+   "skill": "React.js",
+   "candidates": 4270
+  },
+  {
+   "skill": "Spring",
+   "candidates": 4205
+  },
+  {
+   "skill": "API",
+   "candidates": 4108
+  },
+  {
+   "skill": "HTML5",
+   "candidates": 4015
+  },
+  {
+   "skill": "Tableau",
+   "candidates": 3974
+  },
+  {
+   "skill": "Manual Testing",
+   "candidates": 3843
+  },
+  {
+   "skill": "Azure",
+   "candidates": 3760
+  },
+  {
+   "skill": "C#",
+   "candidates": 3649
+  },
+  {
+   "skill": "Selenium",
+   "candidates": 3604
+  },
+  {
+   "skill": "Bootstrap",
+   "candidates": 3502
+  },
+  {
+   "skill": "Project Management",
+   "candidates": 3419
+  },
+  {
+   "skill": "Power BI",
+   "candidates": 3284
+  },
+  {
+   "skill": "C",
+   "candidates": 3223
+  },
+  {
+   "skill": "TypeScript",
+   "candidates": 3139
+  },
+  {
+   "skill": "Github",
+   "candidates": 3060
+  },
+  {
+   "skill": "SQL Server",
+   "candidates": 2962
+  },
+  {
+   "skill": "CSS3",
+   "candidates": 2944
+  },
+  {
+   "skill": "UI",
+   "candidates": 2938
+  },
+  {
+   "skill": "Hibernate",
+   "candidates": 2844
+  },
+  {
+   "skill": "Artificial Intelligence",
+   "candidates": 2817
+  },
+  {
+   "skill": "Django",
+   "candidates": 2730
+  },
+  {
+   "skill": "Spring Boot",
+   "candidates": 2715
+  },
+  {
+   "skill": "DevOps",
+   "candidates": 2695
+  },
+  {
+   "skill": "Kubernetes",
+   "candidates": 2596
+  },
+  {
+   "skill": "Testing",
+   "candidates": 2462
+  },
+  {
+   "skill": "ETL",
+   "candidates": 2458
+  },
+  {
+   "skill": "jQuery",
+   "candidates": 2435
+  },
+  {
+   "skill": "PHP",
+   "candidates": 2427
+  },
+  {
+   "skill": "Product Management",
+   "candidates": 2402
+  },
+  {
+   "skill": "RESTful",
+   "candidates": 2356
+  },
+  {
+   "skill": "React",
+   "candidates": 2303
+  },
+  {
+   "skill": ".Net",
+   "candidates": 2290
+  },
+  {
+   "skill": "AngularJS",
+   "candidates": 2205
+  },
+  {
+   "skill": "JSON",
+   "candidates": 2195
+  },
+  {
+   "skill": "Cloud",
+   "candidates": 2115
+  },
+  {
+   "skill": "POSTMAN",
+   "candidates": 2076
+  },
+  {
+   "skill": "SDLC",
+   "candidates": 2007
+  },
+  {
+   "skill": "Pandas",
+   "candidates": 1922
+  }
+ ]
+}

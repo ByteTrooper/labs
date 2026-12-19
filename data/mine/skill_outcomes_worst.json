@@ -1,0 +1,132 @@
+{
+ "row_count": 18,
+ "truncated": false,
+ "rows": [
+  {
+   "skill": "SAP ERP",
+   "jobs": 588,
+   "applications": 1912,
+   "shortlisted": 1,
+   "shortlist_pct": 0.05
+  },
+  {
+   "skill": "Oracle Integration",
+   "jobs": 471,
+   "applications": 1040,
+   "shortlisted": 1,
+   "shortlist_pct": 0.1
+  },
+  {
+   "skill": "Network Infrastructure",
+   "jobs": 535,
+   "applications": 2815,
+   "shortlisted": 3,
+   "shortlist_pct": 0.11
+  },
+  {
+   "skill": "Windows Server",
+   "jobs": 555,
+   "applications": 5700,
+   "shortlisted": 6,
+   "shortlist_pct": 0.11
+  },
+  {
+   "skill": "Network Support",
+   "jobs": 360,
+   "applications": 3277,
+   "shortlisted": 4,
+   "shortlist_pct": 0.12
+  },
+  {
+   "skill": "MuleSoft",
+   "jobs": 332,
+   "applications": 1635,
+   "shortlisted": 2,
+   "shortlist_pct": 0.12
+  },
+  {
+   "skill": "ServiceNow Integration",
+   "jobs": 667,
+   "applications": 2334,
+   "shortlisted": 3,
+   "shortlist_pct": 0.13
+  },
+  {
+   "skill": "Cisco",
+   "jobs": 485,
+   "applications": 2212,
+   "shortlisted": 3,
+   "shortlist_pct": 0.14
+  },
+  {
+   "skill": "Oracle EBS",
+   "jobs": 302,
+   "applications": 642,
+   "shortlisted": 1,
+   "shortlist_pct": 0.16
+  },
+  {
+   "skill": "ServiceNow ITSM",
+   "jobs": 610,
+   "applications": 2574,
+   "shortlisted": 4,
+   "shortlist_pct": 0.16
+  },
+  {
+   "skill": "Oracle Apps",
+   "jobs": 756,
+   "applications": 1816,
+   "shortlisted": 3,
+   "shortlist_pct": 0.17
+  },
+  {
+   "skill": "CCNP",
+   "jobs": 306,
+   "applications": 1136,
+   "shortlisted": 2,
+   "shortlist_pct": 0.18
+  },
+  {
+   "skill": "Problem Management",
+   "jobs": 338,
+   "applications": 2791,
+   "shortlisted": 5,
+   "shortlist_pct": 0.18
+  },
+  {
+   "skill": "SAP ECC",
+   "jobs": 738,
+   "applications": 2072,
+   "shortlisted": 4,
+   "shortlist_pct": 0.19
+  },
+  {
+   "skill": "ITIL",
+   "jobs": 1281,
+   "applications": 8785,
+   "shortlisted": 19,
+   "shortlist_pct": 0.22
+  },
+  {
+   "skill": "IT Governance",
+   "jobs": 410,
+   "applications": 2285,
+   "shortlisted": 5,
+   "shortlist_pct": 0.22
+  },
+  {
+   "skill": "RPA",
+   "jobs": 416,
+   "applications": 3568,
+   "shortlisted": 8,
+   "shortlist_pct": 0.22
+  },
+  {
+   "skill": "Oracle Support",
+   "jobs": 628,
+   "applications": 1292,
+   "shortlisted": 3,
+   "shortlist_pct": 0.23
+  }
+ ]
+}

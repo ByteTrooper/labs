@@ -1,0 +1,11 @@
+{
+ "row_count": 1,
+ "truncated": false,
+ "rows": [
+  {
+   "companies_with_applications": 5472,
+   "never_shortlisted": 3756,
+   "under_one_pct": 668
+  }
+ ]
+}

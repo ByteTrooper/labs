@@ -1,0 +1,36 @@
+{
+ "row_count": 5,
+ "truncated": false,
+ "rows": [
+  {
+   "band": "a_0_1",
+   "candidates": 31789,
+   "avg_expected_lpa": 6.1,
+   "avg_current_lpa": 2.5
+  },
+  {
+   "band": "b_2_3",
+   "candidates": 21898,
+   "avg_expected_lpa": 9.5,
+   "avg_current_lpa": 6
+  },
+  {
+   "band": "c_4_5",
+   "candidates": 19595,
+   "avg_expected_lpa": 13.7,
+   "avg_current_lpa": 9.1
+  },
+  {
+   "band": "d_6_8",
+   "candidates": 11149,
+   "avg_expected_lpa": 20.5,
+   "avg_current_lpa": 14.7
+  },
+  {
+   "band": "e_9_plus",
+   "candidates": 15569,
+   "avg_expected_lpa": 35,
+   "avg_current_lpa": 27.9
+  }
+ ]
+}

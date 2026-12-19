@@ -1,0 +1,38 @@
+{
+ "row_count": 4,
+ "truncated": false,
+ "rows": [
+  {
+   "title_kind": "a_exec",
+   "jobs": 10339,
+   "avg_min_exp": 9.1,
+   "avg_max_exp": 13.5,
+   "asks_2yrs_or_less": 155,
+   "avg_max_lpa": 43.8
+  },
+  {
+   "title_kind": "b_lead",
+   "jobs": 8743,
+   "avg_min_exp": 7.2,
+   "avg_max_exp": 11.1,
+   "asks_2yrs_or_less": 91,
+   "avg_max_lpa": 35.4
+  },
+  {
+   "title_kind": "c_senior",
+   "jobs": 15764,
+   "avg_min_exp": 5.9,
+   "avg_max_exp": 9.5,
+   "asks_2yrs_or_less": 388,
+   "avg_max_lpa": 30.9
+  },
+  {
+   "title_kind": "d_plain",
+   "jobs": 60869,
+   "avg_min_exp": 5.1,
+   "avg_max_exp": 8.7,
+   "asks_2yrs_or_less": 6988,
+   "avg_max_lpa": 28.5
+  }
+ ]
+}
