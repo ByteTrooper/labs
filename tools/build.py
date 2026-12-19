@@ -90,7 +90,7 @@ def load(name):
 
 
 def prov_line(d, tools):
-    return (f"Real hirist MCP data, pulled {esc(d['pulled_at'])}. {esc(tools)}. "
+    return (f"Real hirist MCP data, pulled {esc(d['pulled_at'])}. {tools}. "
             "Saved as JSON in <code>data/</code> and rendered by <code>tools/build.py</code>. "
             "No model call and no key at page load.")
 
@@ -197,7 +197,7 @@ def build_counter():
     <div class="stat"><b>{c['ask_lpa']}</b><span>the number to ask for, LPA</span></div>
   </div>
   <h2>How the ask is set</h2>
-  <p class="sub">Ask <b>{c['ask_lpa']} LPA</b>: {esc(c['ask_rule'])}. That is {c['ask_vs_median_pct']}% above the median candidate ask and still {round(c['band_max_lpa'] - c['ask_lpa'], 1)} LPA below the top of the band, so the number is inside the range the employer already published and above where most of the pool sits.</p>
+  <p class="sub">Ask <b>{c['ask_lpa']} LPA</b>: {esc(c['ask_rule'])}. That is {round(c['ask_lpa'] / c['candidate_median_lpa'], 1)} times the median candidate ask and still {round(c['band_max_lpa'] - c['ask_lpa'], 1)} LPA below the top of the band, so the number is inside the range the employer already published and above where most of the pool sits.</p>
   <h2>Why this is not a guess</h2>
   <p class="sub">All four numbers come from the platform's own tables: the band is the average of what these postings publish, the asks are what candidates with this skill in this city recorded, and the counts are how many of each exist. {c['applications']:,} applications against {c['active_jobs']:,} active jobs, {c['candidates_per_job']} candidates per job. Thin supply on a wide band is the argument.</p>"""
     (DOCS / "counter.html").write_text(page(
