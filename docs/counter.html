@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The counter-offer card</title>
+<style>
+  :root { --bg:#0b0d10; --panel:#12161b; --line:#232a33; --text:#e6edf3; --muted:#8b96a5;
+          --green:#3fb950; --amber:#d29922; --red:#f85149; --accent:#58a6ff; --violet:#a371f7; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:15px/1.62 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  .wrap { max-width:900px; margin:0 auto; padding:40px 22px 80px; }
+  .eyebrow { font:600 12px/1 ui-monospace,Menlo,monospace; letter-spacing:.16em;
+             text-transform:uppercase; color:var(--violet); }
+  h1 { font-size:30px; line-height:1.16; margin:14px 0 8px; letter-spacing:-.02em; }
+  h2 { font-size:17px; margin:34px 0 10px; }
+  p { margin:0 0 10px; }
+  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+  .sub { color:var(--muted); max-width:700px; }
+  .prov { border:1px solid #2b2140; background:#161022; color:#c0aee8; border-radius:10px;
+          padding:10px 14px; font:12px/1.6 ui-monospace,Menlo,monospace; margin:16px 0 24px; }
+  .big { display:flex; gap:14px; flex-wrap:wrap; margin:18px 0 8px; }
+  .stat { border:1px solid var(--line); background:var(--panel); border-radius:10px; padding:12px 16px; min-width:150px; }
+  .stat b { display:block; font:700 26px/1.1 ui-monospace,Menlo,monospace; }
+  .stat span { color:var(--muted); font-size:12px; }
+  .card { border:1px solid var(--line); background:var(--panel); border-radius:12px;
+          padding:14px 16px; margin-bottom:10px; }
+  .card .t { font-weight:600; }
+  .card .m { color:var(--muted); font-size:12px; margin-top:2px; }
+  .row { display:flex; gap:18px; flex-wrap:wrap; margin-top:8px;
+         font:12px/1.6 ui-monospace,Menlo,monospace; color:#aab4c0; }
+  .row b { color:var(--text); }
+  .flag { font:600 11px/1 ui-monospace,Menlo,monospace; padding:3px 7px; border-radius:999px; }
+  .flag.no { background:#3d1418; color:#ff8b86; }
+  .flag.yes { background:#132b1a; color:#5fd47a; }
+  .quote { border-left:2px solid var(--line); padding-left:12px; color:#9aa5b1;
+           font:12px/1.6 ui-monospace,Menlo,monospace; margin:8px 0; }
+  .fix { border:1px solid #1b3557; background:#0f1c2e; border-radius:8px; padding:10px 12px;
+         color:#cfe3fb; margin:8px 0; }
+  details { border:1px solid var(--line); background:var(--panel); border-radius:10px;
+            padding:12px 14px; margin-bottom:8px; }
+  summary { cursor:pointer; font-weight:600; }
+  ol { margin:8px 0 0 18px; padding:0; } li { margin-bottom:8px; }
+  .listen { color:var(--muted); font-size:12px; }
+  footer { margin-top:40px; padding-top:18px; border-top:1px solid var(--line);
+           font:12px/1.7 ui-monospace,Menlo,monospace; color:#6f7b8a; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">labs / counter-offer</div>
+  
+  <h1>What to ask, against what the band pays.</h1>
+  <p class="sub">Python in Bengaluru: 8,545 active postings publishing an average band of 21.9 to 34.2 LPA, against 6,689 candidates whose 75th percentile ask is 22 LPA. The top of the band sits 12.2 LPA above what three quarters of the candidate pool asks.</p>
+  <div class="big">
+    <div class="stat"><b>21.9 to 34.2</b><span>published band, LPA</span></div>
+    <div class="stat"><b>10</b><span>median candidate ask, LPA</span></div>
+    <div class="stat"><b>22</b><span>75th percentile ask, LPA</span></div>
+    <div class="stat"><b>28</b><span>the number to ask for, LPA</span></div>
+  </div>
+  <h2>How the ask is set</h2>
+  <p class="sub">Ask <b>28 LPA</b>: halfway between the 75th percentile ask of candidates with this skill and the top of the published band. That is 180.0% above the median candidate ask and still 6.2 LPA below the top of the band, so the number is inside the range the employer already published and above where most of the pool sits.</p>
+  <h2>Why this is not a guess</h2>
+  <p class="sub">All four numbers come from the platform's own tables: the band is the average of what these postings publish, the asks are what candidates with this skill in this city recorded, and the counts are how many of each exist. 195,369 applications against 8,545 active jobs, 0.8 candidates per job. Thin supply on a wide band is the argument.</p>
+  <div class="prov">Real hirist MCP data, pulled 2026-12-19T09:13:38Z. Tool: &lt;code&gt;skill_market_insights&lt;/code&gt; for Python in Bengaluru, demand and supply sides in one call. Saved as JSON in <code>data/</code> and rendered by <code>tools/build.py</code>. No model call and no key at page load.</div>
+  <footer><a href="index.html">labs</a> / <a href="https://bytetrooper.github.io/builds/">the five builds</a><br>Built by <a href="https://github.com/ByteTrooper/labs">labs</a>.
+  Jobs, skills, salaries and application outcomes are real hirist data. Company and institute names in that
+  dataset are fictional and are shown as they came back.</footer>
+</div>
+</body>
+</html>

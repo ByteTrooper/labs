@@ -1,0 +1,22 @@
+{
+ "pulled_at": "2026-12-19T09:13:38Z",
+ "source": "hirist MCP (tools: run_sql, search_jobs, match_candidates_to_job, skill_market_insights, hiring_trends)",
+ "counter": {
+  "skill": "Python",
+  "city": "Bengaluru",
+  "band_min_lpa": 21.9,
+  "band_max_lpa": 34.2,
+  "candidate_median_lpa": 10,
+  "candidate_p75_lpa": 22,
+  "candidate_p90_lpa": 40,
+  "candidates": 6689,
+  "avg_candidate_experience": 3.5,
+  "active_jobs": 8545,
+  "applications": 195369,
+  "candidates_per_job": 0.8,
+  "ask_lpa": 28,
+  "ask_rule": "halfway between the 75th percentile ask of candidates with this skill and the top of the published band",
+  "band_headroom_lpa": 12.2,
+  "ask_vs_median_pct": 180.0
+ }
+}

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghost check</title>
+<style>
+  :root { --bg:#0b0d10; --panel:#12161b; --line:#232a33; --text:#e6edf3; --muted:#8b96a5;
+          --green:#3fb950; --amber:#d29922; --red:#f85149; --accent:#58a6ff; --violet:#a371f7; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:15px/1.62 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  .wrap { max-width:900px; margin:0 auto; padding:40px 22px 80px; }
+  .eyebrow { font:600 12px/1 ui-monospace,Menlo,monospace; letter-spacing:.16em;
+             text-transform:uppercase; color:var(--violet); }
+  h1 { font-size:30px; line-height:1.16; margin:14px 0 8px; letter-spacing:-.02em; }
+  h2 { font-size:17px; margin:34px 0 10px; }
+  p { margin:0 0 10px; }
+  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+  .sub { color:var(--muted); max-width:700px; }
+  .prov { border:1px solid #2b2140; background:#161022; color:#c0aee8; border-radius:10px;
+          padding:10px 14px; font:12px/1.6 ui-monospace,Menlo,monospace; margin:16px 0 24px; }
+  .big { display:flex; gap:14px; flex-wrap:wrap; margin:18px 0 8px; }
+  .stat { border:1px solid var(--line); background:var(--panel); border-radius:10px; padding:12px 16px; min-width:150px; }
+  .stat b { display:block; font:700 26px/1.1 ui-monospace,Menlo,monospace; }
+  .stat span { color:var(--muted); font-size:12px; }
+  .card { border:1px solid var(--line); background:var(--panel); border-radius:12px;
+          padding:14px 16px; margin-bottom:10px; }
+  .card .t { font-weight:600; }
+  .card .m { color:var(--muted); font-size:12px; margin-top:2px; }
+  .row { display:flex; gap:18px; flex-wrap:wrap; margin-top:8px;
+         font:12px/1.6 ui-monospace,Menlo,monospace; color:#aab4c0; }
+  .row b { color:var(--text); }
+  .flag { font:600 11px/1 ui-monospace,Menlo,monospace; padding:3px 7px; border-radius:999px; }
+  .flag.no { background:#3d1418; color:#ff8b86; }
+  .flag.yes { background:#132b1a; color:#5fd47a; }
+  .quote { border-left:2px solid var(--line); padding-left:12px; color:#9aa5b1;
+           font:12px/1.6 ui-monospace,Menlo,monospace; margin:8px 0; }
+  .fix { border:1px solid #1b3557; background:#0f1c2e; border-radius:8px; padding:10px 12px;
+         color:#cfe3fb; margin:8px 0; }
+  details { border:1px solid var(--line); background:var(--panel); border-radius:10px;
+            padding:12px 14px; margin-bottom:8px; }
+  summary { cursor:pointer; font-weight:600; }
+  ol { margin:8px 0 0 18px; padding:0; } li { margin-bottom:8px; }
+  .listen { color:var(--muted); font-size:12px; }
+  footer { margin-top:40px; padding-top:18px; border-top:1px solid var(--line);
+           font:12px/1.7 ui-monospace,Menlo,monospace; color:#6f7b8a; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">labs / ghost check</div>
+  
+  <h1>A ghost posting is one that takes your resume and never looks.</h1>
+  <p class="sub">For the eight hirist postings with the most applications: how long each has been listed, how many people applied, how many were ever opened, and whether the employer moved a single person forward. A posting that collected 1,805 resumes and opened none is not a long shot. It is a listing that was left running.</p>
+  <div class="big">
+    <div class="stat"><b>8</b><span>postings checked</span></div>
+    <div class="stat"><b>5</b><span>moved at least one person</span></div>
+    <div class="stat"><b>3</b><span>never moved anyone</span></div>
+    <div class="stat"><b>13,556</b><span>applications in these eight</span></div>
+  </div>
+  <p class="sub">The oldest posting still taking applications has been listed 633 days and has collected 1,945 applications, of which 36 were ever opened.</p>
+  
+  <div class="card">
+    <div class="t">Frontend Developer - React.js Framework (0-2 yrs)</div>
+    <div class="m">Kairopoint Networks / listed 633 days / posted 2025-03-26 / active</div>
+    <div class="row"><span><b>1,945</b> applied</span><span><b>36</b> opened</span>
+      <span><b>0</b> shortlisted</span><span><b>0</b> rejected</span>
+      <span><b>1,909</b> untouched</span><span class="flag no">never moved anyone</span></div>
+  </div>
+  <div class="card">
+    <div class="t">Principal Data Scientist/Senior Data Scientist/Data Scientist - NLP/Machine Learning (0-7 yrs)</div>
+    <div class="m">Fernfield Global / listed 379 days / posted 2025-12-05 / active</div>
+    <div class="row"><span><b>1,805</b> applied</span><span><b>0</b> opened</span>
+      <span><b>0</b> shortlisted</span><span><b>0</b> rejected</span>
+      <span><b>1,805</b> untouched</span><span class="flag no">never moved anyone</span></div>
+  </div>
+  <div class="card">
+    <div class="t">TypeScript/React.js (1-9 yrs)</div>
+    <div class="m">Selaverse Data / listed 243 days / posted 2026-04-20 / active</div>
+    <div class="row"><span><b>2,376</b> applied</span><span><b>2,269</b> opened</span>
+      <span><b>0</b> shortlisted</span><span><b>0</b> rejected</span>
+      <span><b>107</b> untouched</span><span class="flag no">never moved anyone</span></div>
+  </div>
+  <div class="card">
+    <div class="t">SQL/Python (1-16 yrs)</div>
+    <div class="m">Selaverse Data / listed 241 days / posted 2026-04-22 / active</div>
+    <div class="row"><span><b>1,729</b> applied</span><span><b>1,649</b> opened</span>
+      <span><b>1</b> shortlisted</span><span><b>0</b> rejected</span>
+      <span><b>80</b> untouched</span><span class="flag yes">moved someone</span></div>
+  </div>
+  <div class="card">
+    <div class="t">HTML/CSS/Javascript (0-6 yrs)</div>
+    <div class="m">Nimbupulse Cloud / listed 30 days / posted 2026-11-19 / active</div>
+    <div class="row"><span><b>1,367</b> applied</span><span><b>621</b> opened</span>
+      <span><b>2</b> shortlisted</span><span><b>0</b> rejected</span>
+      <span><b>746</b> untouched</span><span class="flag yes">moved someone</span></div>
+  </div>
+  <div class="card">
+    <div class="t">Javascript (0-1 yrs)</div>
+    <div class="m">Nimbupulse Cloud / listed 23 days / posted 2026-11-26 / active</div>
+    <div class="row"><span><b>1,379</b> applied</span><span><b>426</b> opened</span>
+      <span><b>2</b> shortlisted</span><span><b>2</b> rejected</span>
+      <span><b>953</b> untouched</span><span class="flag yes">moved someone</span></div>
+  </div>
+  <div class="card">
+    <div class="t">Deep Learning (0-4 yrs)</div>
+    <div class="m">Paripath / listed 21 days / posted 2026-11-28 / active</div>
+    <div class="row"><span><b>1,422</b> applied</span><span><b>23</b> opened</span>
+      <span><b>0</b> shortlisted</span><span><b>6</b> rejected</span>
+      <span><b>1,399</b> untouched</span><span class="flag yes">moved someone</span></div>
+  </div>
+  <div class="card">
+    <div class="t">Software Developer - Python/Django/Flask (1-3 yrs)</div>
+    <div class="m">Magnatech Group / listed 12 days / posted 2026-12-07 / active</div>
+    <div class="row"><span><b>1,533</b> applied</span><span><b>1,498</b> opened</span>
+      <span><b>48</b> shortlisted</span><span><b>1,450</b> rejected</span>
+      <span><b>35</b> untouched</span><span class="flag yes">moved someone</span></div>
+  </div>
+  <p class="sub">Moved means shortlisted or rejected after being opened. A posting where every application sits on Applied has not been triaged at all, so the queue is the employer's, not the candidate's.</p>
+  <div class="prov">Real hirist MCP data, pulled 2026-12-19T09:30:44Z. Tools: &lt;code&gt;run_sql&lt;/code&gt; on the applications table for the funnel, &lt;code&gt;get_job&lt;/code&gt; for the posting dates. Saved as JSON in <code>data/</code> and rendered by <code>tools/build.py</code>. No model call and no key at page load.</div>
+  <footer><a href="index.html">labs</a> / <a href="https://bytetrooper.github.io/builds/">the five builds</a><br>Built by <a href="https://github.com/ByteTrooper/labs">labs</a>.
+  Jobs, skills, salaries and application outcomes are real hirist data. Company and institute names in that
+  dataset are fictional and are shown as they came back.</footer>
+</div>
+</body>
+</html>
