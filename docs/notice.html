@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The notice-period filter</title>
+<style>
+  :root { --bg:#0b0d10; --panel:#12161b; --line:#232a33; --text:#e6edf3; --muted:#8b96a5;
+          --green:#3fb950; --amber:#d29922; --red:#f85149; --accent:#58a6ff; --violet:#a371f7; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:15px/1.62 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  .wrap { max-width:900px; margin:0 auto; padding:40px 22px 80px; }
+  .eyebrow { font:600 12px/1 ui-monospace,Menlo,monospace; letter-spacing:.16em;
+             text-transform:uppercase; color:var(--violet); }
+  h1 { font-size:30px; line-height:1.16; margin:14px 0 8px; letter-spacing:-.02em; }
+  h2 { font-size:17px; margin:34px 0 10px; }
+  p { margin:0 0 10px; }
+  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+  .sub { color:var(--muted); max-width:700px; }
+  .prov { border:1px solid #2b2140; background:#161022; color:#c0aee8; border-radius:10px;
+          padding:10px 14px; font:12px/1.6 ui-monospace,Menlo,monospace; margin:16px 0 24px; }
+  .big { display:flex; gap:14px; flex-wrap:wrap; margin:18px 0 8px; }
+  .stat { border:1px solid var(--line); background:var(--panel); border-radius:10px; padding:12px 16px; min-width:150px; }
+  .stat b { display:block; font:700 26px/1.1 ui-monospace,Menlo,monospace; }
+  .stat span { color:var(--muted); font-size:12px; }
+  .card { border:1px solid var(--line); background:var(--panel); border-radius:12px;
+          padding:14px 16px; margin-bottom:10px; }
+  .card .t { font-weight:600; }
+  .card .m { color:var(--muted); font-size:12px; margin-top:2px; }
+  .row { display:flex; gap:18px; flex-wrap:wrap; margin-top:8px;
+         font:12px/1.6 ui-monospace,Menlo,monospace; color:#aab4c0; }
+  .row b { color:var(--text); }
+  .flag { font:600 11px/1 ui-monospace,Menlo,monospace; padding:3px 7px; border-radius:999px; }
+  .flag.no { background:#3d1418; color:#ff8b86; }
+  .flag.yes { background:#132b1a; color:#5fd47a; }
+  .quote { border-left:2px solid var(--line); padding-left:12px; color:#9aa5b1;
+           font:12px/1.6 ui-monospace,Menlo,monospace; margin:8px 0; }
+  .fix { border:1px solid #1b3557; background:#0f1c2e; border-radius:8px; padding:10px 12px;
+         color:#cfe3fb; margin:8px 0; }
+  details { border:1px solid var(--line); background:var(--panel); border-radius:10px;
+            padding:12px 14px; margin-bottom:8px; }
+  summary { cursor:pointer; font-weight:600; }
+  ol { margin:8px 0 0 18px; padding:0; } li { margin-bottom:8px; }
+  .listen { color:var(--muted); font-size:12px; }
+  .bars { margin:6px 0 4px; }
+  .barrow { display:grid; grid-template-columns:230px 1fr 44px; gap:10px; align-items:center;
+            font:12px/1.9 ui-monospace,Menlo,monospace; color:#aab4c0; }
+  .bt { background:#1a1f26; border-radius:4px; height:9px; display:block; overflow:hidden; }
+  .bf { display:block; height:9px; background:linear-gradient(90deg,#a371f7,#58a6ff); }
+  .bn { text-align:right; color:var(--text); }
+  footer { margin-top:40px; padding-top:18px; border-top:1px solid var(--line);
+           font:12px/1.7 ui-monospace,Menlo,monospace; color:#6f7b8a; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">labs / notice-period filter</div>
+  
+  <h1>Who will actually wait out your notice period.</h1>
+  <p class="sub">A candidate on 60 or 90 days of notice has no way to search for employers who will wait. No job board carries the field. The postings sometimes say it in their own words, so this page reads the words: 318 real postings for python and backend java roles in Bangalore, each one classified by a fixed lexicon, never by a model.</p>
+  <div class="big">
+    <div class="stat"><b>318</b><span>postings read</span></div>
+    <div class="stat"><b>24</b><span>said anything about joining</span></div>
+    <div class="stat"><b>1</b><span>will wait 60 days or more</span></div>
+    <div class="stat"><b>294</b><span>said nothing at all</span></div>
+  </div>
+  <p class="sub">294 of 318 postings never mention notice, joining date or availability. Silence is not a promise to wait: those are counted as "no constraint stated", not as flexible, because the whole point of this page is that it does not flatter the candidate.</p>
+  <h2>How long each posting will wait</h2>
+  <div class="bars">
+  <div class="barrow">
+    <span class="bl">will wait up to 90 days</span>
+    <span class="bt"><span class="bf" style="width:0.6%"></span></span>
+    <span class="bn">0</span>
+  </div>
+  <div class="barrow">
+    <span class="bl">will wait up to 60 days</span>
+    <span class="bt"><span class="bf" style="width:0.6%"></span></span>
+    <span class="bn">1</span>
+  </div>
+  <div class="barrow">
+    <span class="bl">will wait up to 30 days</span>
+    <span class="bt"><span class="bf" style="width:2.2%"></span></span>
+    <span class="bn">7</span>
+  </div>
+  <div class="barrow">
+    <span class="bl">will wait up to 15 days</span>
+    <span class="bt"><span class="bf" style="width:1.6%"></span></span>
+    <span class="bn">5</span>
+  </div>
+  <div class="barrow">
+    <span class="bl">negotiable or serving notice</span>
+    <span class="bt"><span class="bf" style="width:0.6%"></span></span>
+    <span class="bn">2</span>
+  </div>
+  <div class="barrow">
+    <span class="bl">immediate joiners only</span>
+    <span class="bt"><span class="bf" style="width:2.8%"></span></span>
+    <span class="bn">9</span>
+  </div>
+  <div class="barrow">
+    <span class="bl">no constraint stated</span>
+    <span class="bt"><span class="bf" style="width:92.5%"></span></span>
+    <span class="bn">294</span>
+  </div></div>
+  <h2>Will wait 60 days or more</h2>
+  
+  <div class="card">
+    <div class="t">Senior Python Developer - AWS (4-9 yrs)</div>
+    <div class="m">Pixaforge Software / 50 to 60 LPA / 4 to 9 yrs / 25 applied</div>
+    <div class="quote">the posting says: Notice period : 0 to 60 days</div>
+  </div>
+  <h2>Will wait up to 30 days</h2>
+  
+  <div class="card">
+    <div class="t">Python Developer - Distributed Computing (5-7 yrs)</div>
+    <div class="m">Halopulse Global / 14 to 20 LPA / 5 to 7 yrs / 0 applied</div>
+    <div class="quote">the posting says: Notice Period : Immediate to 30 days (preferred)</div>
+  </div>
+  <div class="card">
+    <div class="t">Python Developer (5-8 yrs)</div>
+    <div class="m">Elarasphere Networks / 25 to 30 LPA / 5 to 8 yrs / 0 applied</div>
+    <div class="quote">the posting says: Joining : 0 to 30 days / Immediate Joiners</div>
+  </div>
+  <div class="card">
+    <div class="t">Python Full Stack Developer (10-15 yrs)</div>
+    <div class="m">Aerozen Services / 30 to 37 LPA / 10 to 15 yrs / 4 applied</div>
+    <div class="quote">the posting says: Notice Period : Immediate to 30 Days</div>
+  </div>
+  <div class="card">
+    <div class="t">Python Engineer - PySpark/Apache Spark (5-7 yrs)</div>
+    <div class="m">Brightmint Analytics / 15 to 30 LPA / 5 to 7 yrs / 4 applied</div>
+    <div class="quote">the posting says: Notice Period : Immediate to 30 Days</div>
+  </div>
+  <div class="card">
+    <div class="t">Python Lead - Django/Flask (6-8 yrs)</div>
+    <div class="m">Arcflow Retail / 18 to 32 LPA / 6 to 8 yrs / 3 applied</div>
+    <div class="quote">the posting says: Notice Period : Immediate to 30 days</div>
+  </div>
+  <div class="card">
+    <div class="t">Python Scripting Automation (6-10 yrs)</div>
+    <div class="m">Mosaverse Tech / 20 to 30 LPA / 6 to 10 yrs / 1 applied</div>
+    <div class="quote">the posting says: Notice Period : Immediate to 4 Weeks</div>
+  </div>
+  <div class="card">
+    <div class="t">Python/AWS Developer - Cloud Services (7-10 yrs)</div>
+    <div class="m">Deltasense Labs / 20 to 35 LPA / 7 to 10 yrs / 1 applied</div>
+    <div class="quote">the posting says: Notice Period : Immediate to 30 Days</div>
+  </div>
+  <h2>Will wait up to 15 days</h2>
+  
+  <div class="card">
+    <div class="t">Java Microservices Flowable Developer - Backend Technologies (5-10 yrs)</div>
+    <div class="m">Taralane Innovations / 15 to 30 LPA / 5 to 10 yrs / 42 applied</div>
+    <div class="quote">the posting says: Notice Period : Immediate 15 days</div>
+  </div>
+  <div class="card">
+    <div class="t">Senior Software Developer/Tech Lead - Java Frameworks (5-8 yrs)</div>
+    <div class="m">Dynanet Health / 10 to 20 LPA / 5 to 8 yrs / 2 applied</div>
+    <div class="quote">the posting says: Notice Period : Immediate to 2 weeks</div>
+  </div>
+  <div class="card">
+    <div class="t">Java Developer - Microservices Architecture (5-7 yrs)</div>
+    <div class="m">Copperloop Retail / 15 to 20 LPA / 5 to 7 yrs / 3 applied</div>
+    <div class="quote">the posting says: The ideal candidate must be an immediate joiner or have a maximum notice period of two weeks, and will be responsible for the end-to-end development, testing, and optimization of critical components within a high-through</div>
+  </div>
+  <div class="card">
+    <div class="t">Java Full Stack Developer (10-12 yrs)</div>
+    <div class="m">Peaksphere Systems / 30 to 35 LPA / 10 to 12 yrs / 4 applied</div>
+    <div class="quote">the posting says: Notice Period : Immediate to 15 Days</div>
+  </div>
+  <div class="card">
+    <div class="t">Java Full Stack Developer - Node.js/MongoDB (6-15 yrs)</div>
+    <div class="m">Fluxcore Infotech / 20 to 30 LPA / 6 to 15 yrs / 11 applied</div>
+    <div class="quote">the posting says: Notice Period : Max 15 Days</div>
+  </div>
+  <h2>Negotiable, or already serving notice</h2>
+  
+  <div class="card">
+    <div class="t">Python Data &amp; Automation Engineer (3-8 yrs)</div>
+    <div class="m">Sableion Retail / 18 to 33 LPA / 3 to 8 yrs / 52 applied</div>
+    <div class="quote">the posting says: Notice Period : Immediate Joiner / Serving Notice Period</div>
+  </div>
+  <div class="card">
+    <div class="t">Java Full Stack Developer - Spring Boot/React.js (5-8 yrs)</div>
+    <div class="m">Spirewise Group / 16 to 18 LPA / 5 to 8 yrs / 30 applied</div>
+    <div class="quote">the posting says: Immediate joiners or candidates with a short notice period</div>
+  </div>
+  <h2>Immediate joiners only</h2>
+  
+  <div class="card">
+    <div class="t">Python Developer - CDK/Terraform (5-8 yrs)</div>
+    <div class="m">Auraline Innovations / 15 to 24 LPA / 5 to 8 yrs / 0 applied</div>
+    <div class="quote">the posting says: Notice Period : Immediate joiners</div>
+  </div>
+  <div class="card">
+    <div class="t">Python Developer (7-10 yrs)</div>
+    <div class="m">Sablepath Interactive / 21 to 30 LPA / 7 to 10 yrs / 2 applied</div>
+    <div class="quote">the posting says: Availability : Immediate Joiners Only</div>
+  </div>
+  <div class="card">
+    <div class="t">Python Developer - AWS Cloud Migration (5-10 yrs)</div>
+    <div class="m">Embermint Infotech / 14 to 23 LPA / 5 to 10 yrs / 18 applied</div>
+    <div class="quote">the posting says: Notice Period : Immediate Joiners Preferred</div>
+  </div>
+  <div class="card">
+    <div class="t">Bluebit Labs - Python (12-20 yrs)</div>
+    <div class="m">Bluebit Labs / 45 to 55 LPA / 12 to 20 yrs / 6 applied</div>
+    <div class="quote">the posting says: Start Date : Immediate joiners only</div>
+  </div>
+  <div class="card">
+    <div class="t">Senior Data Engineer - Python/SQL (5-8 yrs)</div>
+    <div class="m">Ripplesphere Interactive / 15 to 24 LPA / 5 to 8 yrs / 7 applied</div>
+    <div class="quote">the posting says: Notice Period : Immediate Joiners Only</div>
+  </div>
+  <div class="card">
+    <div class="t">Senior Python Lead - AWS Cloud (8-10 yrs)</div>
+    <div class="m">Cobalthub Technologies / 23 to 30 LPA / 8 to 10 yrs / 2 applied</div>
+    <div class="quote">the posting says: Notice Period: Only Immediate</div>
+  </div>
+  <div class="card">
+    <div class="t">Python Developer - Django/Flask (7-10 yrs)</div>
+    <div class="m">Calmark Health / 21 to 30 LPA / 7 to 10 yrs / 2 applied</div>
+    <div class="quote">the posting says: Are you an experienced and highly skilled Python Developer looking for a challenging opportunity with a leading Multinational Corporation (MNC)? We are seeking passionate and immediate joiners to be a part of our dynamic</div>
+  </div>
+  <div class="card">
+    <div class="t">Python Developer (5-8 yrs)</div>
+    <div class="m">Cirraquest Innovations / 15 to 25 LPA / 5 to 8 yrs / 5 applied</div>
+    <div class="quote">the posting says: This role is for an immediate joiner who thrives in a fast-paced environment and is committed to delivering high-quality, scalable, and robust solutions</div>
+  </div>
+  <div class="card">
+    <div class="t">Technology Lead - Backend Development (8-10 yrs)</div>
+    <div class="m">Trovapath Technologies / 28 to 32 LPA / 8 to 10 yrs / 3 applied</div>
+    <div class="quote">the posting says: Immediate joiners only</div>
+  </div>
+  <h2>The market on both sides of the filter</h2>
+  <div class="big">
+    <div class="stat"><b>95,715</b><span>active postings on the platform</span></div>
+    <div class="stat"><b>6,009</b><span>say immediate</span></div>
+    <div class="stat"><b>322</b><span>mention 60 or 90 days</span></div>
+    <div class="stat"><b>17,485</b><span>candidates on 2 or 3 months notice</span></div>
+  </div>
+  <p class="sub">6.3% of active postings say the word immediate, and 322 of 95,715 mention a 60 or 90 day wait. On the other side, 17,485 candidates record a notice period of two or three months. The candidates who need the filter most are the ones the boards give no way to find it.</p>
+  <p class="sub">The lexicon is deliberately strict. A posting only gets a bucket when it talks about joining at all, the longest wait it names wins, and every call shows the line it came from so you can disagree with it. 80 postings from the candidate set were rate limited and not read, so this is a sample of 318, not the whole market.</p>
+  <div class="prov">Real hirist MCP data, pulled 2026-12-19T10:05:40Z. Tools: <code>search_jobs</code> for the candidate set, <code>get_job</code> for each posting's own text, <code>run_sql</code> for the platform totals on both sides. Saved as JSON in <code>data/</code> and rendered by <code>tools/build.py</code>. No model call and no key at page load.</div>
+  <footer><a href="index.html">labs</a> / <a href="https://bytetrooper.github.io/builds/">the five builds</a><br>Built by <a href="https://github.com/ByteTrooper/labs">labs</a>.
+  Jobs, skills, salaries and application outcomes are real hirist data. Company and institute names in that
+  dataset are fictional and are shown as they came back.</footer>
+</div>
+</body>
+</html>

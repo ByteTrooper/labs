@@ -8,6 +8,7 @@ Live: https://bytetrooper.github.io/labs/
 
 | Lab | The question it answers |
 | --- | --- |
+| [The notice-period filter](https://bytetrooper.github.io/labs/notice.html) | Who will actually wait out a 60 or 90 day notice. Every posting read for its own words about joining. |
 | [Ghost check](https://bytetrooper.github.io/labs/ghost.html) | Which postings take resumes and never look at them? Days listed, applied, opened, shortlisted, rejected, and whether anyone was moved. |
 | [The one-line fix](https://bytetrooper.github.io/labs/fixline.html) | For each posting, the single line to add to the resume and the rule it removes. |
 | [Fit without the title](https://bytetrooper.github.io/labs/fit.html) | Match on requirements only, and count the roles a title filter would have hidden. |
@@ -31,6 +32,9 @@ Every number is real output from the hirist MCP, pulled once on 2026-12-19 and c
 - `data/fit.json`: `search_jobs` with skills Python and FastAPI, all cities, five pages of 50 rows, every row
   kept. Pulled 2026-12-19T09:57:52Z.
 - `data/counter.json`: `skill_market_insights` for Python in Bengaluru.
+- `data/notice.json`: `search_jobs` for the candidate set (398 postings, Python and backend Java in Bengaluru),
+  `get_job` for 318 of their texts, and `run_sql` for the platform totals. The other 80 hit the server's rate
+  limit and are not counted; the page says so.
 
 The MCP key is personal and is never written to this repo, any page or any commit. `tools/build.py` reads
 committed JSON only.
@@ -49,6 +53,8 @@ Nothing in the data. Two things are deliberate simplifications:
   the top of the published band. It is an arithmetic rule over real numbers, not advice from a recruiter.
 - The interview questions come from keyword rules in `tools/questions.py`, not from a model. The same posting
   always produces the same five questions.
+- The notice-period buckets come from a fixed lexicon in `tools/notice.py`. A posting that says nothing lands in
+  "no constraint stated", never in "will wait". Every call shows the line it came from.
 
 ## Tests
 

@@ -56,8 +56,41 @@ class TestData(unittest.TestCase):
             self.assertTrue(j["fix"].strip(), j["title"])
 
 
+class TestNotice(unittest.TestCase):
+    def test_buckets_cover_every_posting(self):
+        d = load("notice.json")
+        self.assertEqual(sum(b["count"] for b in d["buckets"]), d["postings_read"])
+        self.assertEqual(len(d["postings"]), d["postings_read"] - [b for b in d["buckets"] if b["key"] == "not_stated"][0]["count"])
+
+    def test_nothing_is_promoted_without_evidence(self):
+        d = load("notice.json")
+        for p in d["postings"]:
+            self.assertNotEqual(p["bucket"], "not_stated", p["title"])
+            self.assertTrue(p["evidence"].strip(), p["title"])
+
+    def test_sixty_plus_means_sixty_plus(self):
+        for p in load("notice.json")["postings"]:
+            if p["bucket"] in ("60", "90"):
+                self.assertGreaterEqual(p["days"], 60, p["title"])
+
+    def test_lexicon_reads_the_common_phrasings(self):
+        sys.path.insert(0, os.path.join(ROOT, "tools"))
+        from notice import classify
+        cases = {
+            "Notice Period : Immediate to 30 Days": "30",
+            "Notice period : 0 to 60 days": "60",
+            "Notice Period : Max 15 Days": "15",
+            "Notice Period : Immediate Joiners Only": "immediate",
+            "Notice Period : Immediate Joiner / Serving Notice Period": "negotiable",
+            "We offer a competitive salary and 30 days of annual leave.": "not_stated",
+            "What Success Looks Like in the First 90 Days": "not_stated",
+        }
+        for text, want in cases.items():
+            self.assertEqual(classify(text)["bucket"], want, text)
+
+
 class TestPages(unittest.TestCase):
-    pages = ["index.html", "ghost.html", "fixline.html", "fit.html", "counter.html", "testme.html"]
+    pages = ["index.html", "ghost.html", "fixline.html", "fit.html", "counter.html", "testme.html", "notice.html"]
 
     def read(self, name):
         with open(os.path.join(DOCS, name), encoding="utf-8") as f:

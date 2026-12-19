@@ -55,6 +55,12 @@ CSS = """
   summary { cursor:pointer; font-weight:600; }
   ol { margin:8px 0 0 18px; padding:0; } li { margin-bottom:8px; }
   .listen { color:var(--muted); font-size:12px; }
+  .bars { margin:6px 0 4px; }
+  .barrow { display:grid; grid-template-columns:230px 1fr 44px; gap:10px; align-items:center;
+            font:12px/1.9 ui-monospace,Menlo,monospace; color:#aab4c0; }
+  .bt { background:#1a1f26; border-radius:4px; height:9px; display:block; overflow:hidden; }
+  .bf { display:block; height:9px; background:linear-gradient(90deg,#a371f7,#58a6ff); }
+  .bn { text-align:right; color:var(--text); }
   footer { margin-top:40px; padding-top:18px; border-top:1px solid var(--line);
            font:12px/1.7 ui-monospace,Menlo,monospace; color:#6f7b8a; }
 """
@@ -227,11 +233,87 @@ def build_testme():
         prov_line(d, "Tools: <code>get_job</code> for each posting's own text, then deterministic keyword rules in <code>tools/questions.py</code>")))
 
 
+
+def build_notice():
+    d = load("notice.json")
+    b = {x["key"]: x["count"] for x in d["buckets"]}
+    total = d["postings_read"]
+    said = total - b["not_stated"]
+    sixty_plus = [x for x in d["postings"] if x["bucket"] in ("60", "90")]
+    plat = d["platform"]
+    two_plus_months = (plat["candidates_2_months"] or 0) + (plat["candidates_3_months"] or 0)
+
+    bars = []
+    for x in d["buckets"]:
+        pct = round(100 * x["count"] / total, 1)
+        bars.append(f"""
+  <div class="barrow">
+    <span class="bl">{esc(x['label'])}</span>
+    <span class="bt"><span class="bf" style="width:{max(pct, 0.6)}%"></span></span>
+    <span class="bn">{x['count']}</span>
+  </div>""")
+
+    def card(x):
+        band = (f"{x['min_salary_lpa']} to {x['max_salary_lpa']} LPA"
+                if x["min_salary_lpa"] is not None else "no band published")
+        return f"""
+  <div class="card">
+    <div class="t">{esc(x['title'])}</div>
+    <div class="m">{esc(x['company'])} / {esc(band)} / {esc(x['min_experience_yrs'])} to {esc(x['max_experience_yrs'])} yrs / {x['applications_count']:,} applied</div>
+    <div class="quote">the posting says: {esc(x['evidence'])}</div>
+  </div>"""
+
+    waiting = "".join(card(x) for x in sixty_plus) if sixty_plus else (
+        '<div class="card"><div class="m">None of the postings read says it will wait 60 days.</div></div>')
+    thirty = "".join(card(x) for x in d["postings"] if x["bucket"] == "30")
+    fifteen = "".join(card(x) for x in d["postings"] if x["bucket"] == "15")
+    negotiable = "".join(card(x) for x in d["postings"] if x["bucket"] == "negotiable")
+    immediate = "".join(card(x) for x in d["postings"] if x["bucket"] == "immediate")
+
+    body = f"""
+  <h1>Who will actually wait out your notice period.</h1>
+  <p class="sub">A candidate on 60 or 90 days of notice has no way to search for employers who will wait. No job board carries the field. The postings sometimes say it in their own words, so this page reads the words: {total} real postings for {esc(d['role'])} roles in {esc(d['city'])}, each one classified by a fixed lexicon, never by a model.</p>
+  <div class="big">
+    <div class="stat"><b>{total}</b><span>postings read</span></div>
+    <div class="stat"><b>{said}</b><span>said anything about joining</span></div>
+    <div class="stat"><b>{b['60'] + b['90']}</b><span>will wait 60 days or more</span></div>
+    <div class="stat"><b>{b['not_stated']}</b><span>said nothing at all</span></div>
+  </div>
+  <p class="sub">{b['not_stated']} of {total} postings never mention notice, joining date or availability. Silence is not a promise to wait: those are counted as "no constraint stated", not as flexible, because the whole point of this page is that it does not flatter the candidate.</p>
+  <h2>How long each posting will wait</h2>
+  <div class="bars">{''.join(bars)}</div>
+  <h2>Will wait 60 days or more</h2>
+  {waiting}
+  <h2>Will wait up to 30 days</h2>
+  {thirty}
+  <h2>Will wait up to 15 days</h2>
+  {fifteen}
+  <h2>Negotiable, or already serving notice</h2>
+  {negotiable}
+  <h2>Immediate joiners only</h2>
+  {immediate}
+  <h2>The market on both sides of the filter</h2>
+  <div class="big">
+    <div class="stat"><b>{plat['active_jobs']:,}</b><span>active postings on the platform</span></div>
+    <div class="stat"><b>{plat['says_immediate']:,}</b><span>say immediate</span></div>
+    <div class="stat"><b>{plat['says_60'] + plat['says_90']:,}</b><span>mention 60 or 90 days</span></div>
+    <div class="stat"><b>{two_plus_months:,}</b><span>candidates on 2 or 3 months notice</span></div>
+  </div>
+  <p class="sub">{round(100 * plat['says_immediate'] / plat['active_jobs'], 1)}% of active postings say the word immediate, and {plat['says_60'] + plat['says_90']} of {plat['active_jobs']:,} mention a 60 or 90 day wait. On the other side, {two_plus_months:,} candidates record a notice period of two or three months. The candidates who need the filter most are the ones the boards give no way to find it.</p>
+  <p class="sub">The lexicon is deliberately strict. A posting only gets a bucket when it talks about joining at all, the longest wait it names wins, and every call shows the line it came from so you can disagree with it. {d['candidates_found'] - d['postings_read']} postings from the candidate set were rate limited and not read, so this is a sample of {d['postings_read']}, not the whole market.</p>"""
+    (DOCS / "notice.html").write_text(page(
+        "The notice-period filter", "labs / notice-period filter", body,
+        prov_line(d, "Tools: <code>search_jobs</code> for the candidate set, <code>get_job</code> for each posting's own text, <code>run_sql</code> for the platform totals on both sides")))
+
+
+
 def build_index():
     ghost = load("ghost.json"); fit = load("fit.json"); counter = load("counter.json"); fix = load("fixline.json")
+    notice = load("notice.json")
     never = sum(1 for j in ghost["jobs"] if not j["moved"])
     cards = [
-        ("ghost.html", "Ghost check", f"{never} of 8 real postings never moved a single applicant. Days listed, applications, opened, shortlisted, rejected, on one screen.", "bet"),
+        ("notice.html", "The notice-period filter", f"{notice['buckets'][-1]['count']} of {notice['postings_read']} postings never mention a joining date, and only {notice['buckets'][0]['count'] + notice['buckets'][1]['count']} will wait 60 days or more. The field no board carries.", "bet"),
+        ("ghost.html", "Ghost check", f"{never} of 8 real postings never moved a single applicant. Days listed, applications, opened, shortlisted, rejected, on one screen.", ""),
         ("fixline.html", "The one-line fix", "The highest-cost rule against his resume, the posting line that caused it, and the one line to add. The score after, in points.", ""),
         ("fit.html", "Fit without the title", f"{fit['summary']['hidden_pct']}% of Python and FastAPI postings are hidden by a title filter, and {fit['summary']['hidden_within_reach']} of the hidden ones ask for three years or less.", ""),
         ("counter.html", "The counter-offer card", f"Band {counter['counter']['band_min_lpa']} to {counter['counter']['band_max_lpa']} LPA, 75th percentile ask {counter['counter']['candidate_p75_lpa']}, and the number to say out loud.", ""),
@@ -253,7 +335,7 @@ def build_index():
 
 def main():
     DOCS.mkdir(exist_ok=True)
-    build_index(); build_ghost(); build_fixline(); build_fit(); build_counter(); build_testme()
+    build_index(); build_ghost(); build_fixline(); build_fit(); build_counter(); build_testme(); build_notice()
     print("built", len(list(DOCS.glob("*.html"))), "pages")
 
 

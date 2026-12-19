@@ -43,6 +43,12 @@
   summary { cursor:pointer; font-weight:600; }
   ol { margin:8px 0 0 18px; padding:0; } li { margin-bottom:8px; }
   .listen { color:var(--muted); font-size:12px; }
+  .bars { margin:6px 0 4px; }
+  .barrow { display:grid; grid-template-columns:230px 1fr 44px; gap:10px; align-items:center;
+            font:12px/1.9 ui-monospace,Menlo,monospace; color:#aab4c0; }
+  .bt { background:#1a1f26; border-radius:4px; height:9px; display:block; overflow:hidden; }
+  .bf { display:block; height:9px; background:linear-gradient(90deg,#a371f7,#58a6ff); }
+  .bn { text-align:right; color:var(--text); }
   footer { margin-top:40px; padding-top:18px; border-top:1px solid var(--line);
            font:12px/1.7 ui-monospace,Menlo,monospace; color:#6f7b8a; }
 </style>
@@ -55,7 +61,11 @@
   <p class="sub">These are separate from the five main builds. Each one is a single page over data already pulled from the hirist MCP, no server, no model call, no key. Any of them can be cut without touching the others.</p>
   
   <div class="card">
-    <div class="t"><a href="ghost.html">Ghost check</a> <span class="flag yes">start here</span></div>
+    <div class="t"><a href="notice.html">The notice-period filter</a> <span class="flag yes">start here</span></div>
+    <p style="margin:6px 0 0" class="sub">294 of 318 postings never mention a joining date, and only 1 will wait 60 days or more. The field no board carries.</p>
+  </div>
+  <div class="card">
+    <div class="t"><a href="ghost.html">Ghost check</a></div>
     <p style="margin:6px 0 0" class="sub">3 of 8 real postings never moved a single applicant. Days listed, applications, opened, shortlisted, rejected, on one screen.</p>
   </div>
   <div class="card">
