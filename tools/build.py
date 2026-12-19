@@ -46,6 +46,7 @@ CSS = """
   .flag { font:600 11px/1 ui-monospace,Menlo,monospace; padding:3px 7px; border-radius:999px; }
   .flag.no { background:#3d1418; color:#ff8b86; }
   .flag.yes { background:#132b1a; color:#5fd47a; }
+  .flag.entry { background:#1f2a44; color:#8ab4ff; }
   .quote { border-left:2px solid var(--line); padding-left:12px; color:#9aa5b1;
            font:12px/1.6 ui-monospace,Menlo,monospace; margin:8px 0; }
   .fix { border:1px solid #1b3557; background:#0f1c2e; border-radius:8px; padding:10px 12px;
@@ -61,6 +62,24 @@ CSS = """
   .bt { background:#1a1f26; border-radius:4px; height:9px; display:block; overflow:hidden; }
   .bf { display:block; height:9px; background:linear-gradient(90deg,#a371f7,#58a6ff); }
   .bn { text-align:right; color:var(--text); }
+  .calc { border:1px solid #2b2140; background:#12161b; border-radius:12px; padding:16px 18px; margin:18px 0 8px; }
+  .calc-row { display:flex; gap:18px; flex-wrap:wrap; }
+  .calc-row label { display:flex; flex-direction:column; gap:6px; font:600 11px/1.4 ui-monospace,Menlo,monospace;
+                    letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .calc-row select, .calc-row input { background:#0b0d10; color:var(--text); border:1px solid var(--line);
+                    border-radius:8px; padding:8px 10px; font:15px/1.4 ui-sans-serif,system-ui,sans-serif; min-width:170px; }
+  .calc-grid { display:flex; gap:14px; flex-wrap:wrap; margin:16px 0 4px; }
+  .calc-grid .cell { border:1px solid var(--line); background:#0f1318; border-radius:10px; padding:10px 14px; min-width:150px; }
+  .calc-grid .n { font:700 22px/1.1 ui-monospace,Menlo,monospace; }
+  .calc-grid .n.bad { color:var(--red); } .calc-grid .n.mid { color:var(--green); }
+  .calc-grid .l { color:var(--muted); font-size:12px; }
+  .q { border:1px solid var(--line); background:var(--panel); border-radius:12px; padding:14px 16px; margin-bottom:10px; }
+  .q .qh { font-weight:600; margin-bottom:6px; }
+  .q textarea { width:100%; background:#0b0d10; color:var(--text); border:1px solid var(--line); border-radius:8px;
+                padding:10px; font:14px/1.5 ui-sans-serif,system-ui,sans-serif; margin-top:8px; resize:vertical; }
+  .btn { background:#1f6feb; color:#fff; border:0; border-radius:8px; padding:10px 16px; font:600 14px/1 ui-sans-serif,system-ui,sans-serif; cursor:pointer; }
+  .btn:hover { background:#2a7ff5; }
+  .say { border:1px solid #1b3557; background:#0f1c2e; color:#cfe3fb; border-radius:8px; padding:12px 14px; margin-top:10px; font-size:14px; }
   footer { margin-top:40px; padding-top:18px; border-top:1px solid var(--line);
            font:12px/1.7 ui-monospace,Menlo,monospace; color:#6f7b8a; }
 """
@@ -307,25 +326,249 @@ def build_notice():
 
 
 
+
+def build_answers():
+    d = load("answers.json")
+    s = d["summary"]
+    labels = {"a_none": "shortlisted nobody", "b_under_1": "under 1%", "c_1_5": "1% to 5%",
+              "d_5_10": "5% to 10%", "e_10_plus": "10% or more"}
+    rows = ""
+    for b in d["bands"]:
+        rows += (f"<tr><td>{esc(labels.get(b['band'], b['band']))}</td>"
+                 f"<td class='money'>{b['companies']:,}</td>"
+                 f"<td class='money'>{b['applications']:,}</td>"
+                 f"<td class='money'>{b['shortlisted']:,}</td></tr>")
+    top = ""
+    for c in d["top"]:
+        top += (f"<tr><td><b>{esc(c['company'])}</b></td>"
+                f"<td class='money'>{c['applications']:,}</td>"
+                f"<td class='money'>{c['shortlist_pct']}%</td>"
+                f"<td class='money'>{c['touched_pct']}%</td>"
+                f"<td class='money'>{c['jobs']}</td></tr>")
+    body = f"""
+  <h1>Who actually answers.</h1>
+  <p class="sub">The card on replyodds counts the companies that take fifty applications and move nobody. This is the other half: the {s['five_plus']} companies that do move people, ranked by the share of their applications they shortlisted, out of {s['companies']:,} companies with fifty or more applications.</p>
+  <div class="big">
+    <div class="stat"><b>{s['companies']:,}</b><span>companies with 50+ applications</span></div>
+    <div class="stat"><b>{s['never']:,}</b><span>shortlisted nobody</span></div>
+    <div class="stat"><b>{s['five_plus']}</b><span>shortlisted 5% or more</span></div>
+    <div class="stat"><b>{s['ten_plus']}</b><span>shortlisted 10% or more</span></div>
+  </div>
+  <p class="sub">The {s['ten_plus']} companies that shortlisted a tenth of their applications or more took {s['ten_plus_apps']:,} applications between them and shortlisted {s['ten_plus_short']:,} of them. That is half the shortlist traffic in the top band coming from {round(100*s['ten_plus']/s['companies'],1)}% of the companies.</p>
+  <h2>Every company with fifty or more applications, by its own shortlist rate</h2>
+  <table><thead><tr><th>shortlisted</th><th>companies</th><th>applications</th><th>shortlisted</th></tr></thead><tbody>{rows}</tbody></table>
+  <h2>The twenty highest, and how many applications each took</h2>
+  <table><thead><tr><th>company</th><th>applications</th><th>shortlisted</th><th>recruiter touched</th><th>postings</th></tr></thead><tbody>{top}</tbody></table>
+  <p class="sub">Read the rate with the volume. A company that shortlists 95% of 8,706 applications is marking a screening step, not choosing people, and the honest reading is that its status column means "seen", not "wanted". The companies worth a candidate's time are the ones with a high rate on a small queue: a hundred or two applications and a quarter of them shortlisted is a real filter being applied by a real person.</p>
+  <p class="sub">Company names are fictional in this dataset. The counts are the platform's own.</p>"""
+    (DOCS / "answers.html").write_text(page(
+        "Who actually answers", "labs / who actually answers", body,
+        prov_line(d, "Tool: <code>run_sql</code> over every company with 50 or more applications, grouped by its shortlist rate")))
+
+
+
+
+def build_junior():
+    d = load("junior.json")
+    bands = d["bands"]
+    zero = bands[0]
+    rows = ""
+    for b in bands:
+        rows += (f"<tr><td>{esc(b['label'])} yrs</td>"
+                 f"<td class='money'>{b['postings']:,}</td>"
+                 f"<td class='money'>{b['avg_apps']}</td>"
+                 f"<td class='money'>{b['floor_lpa']} to {b['top_lpa']}</td>"
+                 f"<td class='money'>{b['avg_ask_lpa']}</td>"
+                 f"<td class='money'>{b['gap_lpa']}</td>"
+                 f"<td class='money'>{b['candidates_per_posting']}</td></tr>")
+    emp = ""
+    for e in d["employers"]:
+        emp += (f"<tr><td><b>{esc(e['company'])}</b></td>"
+                f"<td class='money'>{e['fresher_postings']}</td>"
+                f"<td class='money'>{e['applications']:,}</td>"
+                f"<td class='money'>{e['shortlist_pct']}%</td>"
+                f"<td class='money'>{e['touched_pct']}%</td>"
+                f"<td class='money'>{e['avg_band_top']} LPA</td></tr>")
+    calc = json.dumps([{k: b[k] for k in ("label", "postings", "avg_apps", "floor_lpa", "top_lpa",
+                                          "avg_ask_lpa", "candidates", "candidates_per_posting", "gap_lpa")} for b in bands])
+    body = f"""
+  <h1>The junior market is underpriced. Here is the number to ask for.</h1>
+  <p class="sub">Candidates with under a year of experience ask 6.1 LPA on average. The postings that want them publish a floor of {zero['floor_lpa']} LPA. That is {zero['gap_lpa']} lakh a year left on the table by the people with the least practice at asking, and the gap repeats at every band up to nine years. Set your years and your salary, and get the floor, the queue and the sentence.</p>
+
+  <div class="calc">
+    <div class="calc-row">
+      <label>Years of experience
+        <select id="yrs">
+          <option value="0 to 1">0 to 1</option>
+          <option value="2 to 3">2 to 3</option>
+          <option value="4 to 5">4 to 5</option>
+          <option value="6 to 8">6 to 8</option>
+          <option value="9 or more">9 or more</option>
+        </select>
+      </label>
+      <label>Your current salary, LPA
+        <input id="cur" type="number" min="0" step="0.5" value="6.1" inputmode="decimal">
+      </label>
+    </div>
+    <div class="calc-out" id="out"></div>
+  </div>
+
+  <h2>The queue you are joining</h2>
+  <table><thead><tr><th>experience the posting asks for</th><th>postings</th><th>applications per posting</th><th>published band, LPA</th><th>average ask, LPA</th><th>gap, LPA</th><th>candidates per posting</th></tr></thead><tbody>{rows}</tbody></table>
+  <p class="sub">The fresher band is the crowded one: {zero['postings']:,} postings asking for a year or less, {zero['avg_apps']} applications each, {zero['candidates']:,} candidates holding that band, {zero['candidates_per_posting']} candidates for every posting. A 6 to 8 year posting takes {bands[3]['avg_apps']} applications and has {bands[3]['candidates_per_posting']} candidates per posting. The flood is not the market. It is the bottom of it.</p>
+
+  <h2>Who actually hires at this level</h2>
+  <table><thead><tr><th>company</th><th>postings asking 1 yr or less</th><th>applications</th><th>shortlisted</th><th>recruiter touched</th><th>average band top</th></tr></thead><tbody>{emp}</tbody></table>
+  <p class="sub">Read the rate with the volume. A 95% shortlist rate over 8,706 applications is a company marking a screening step, not choosing people. The ones worth the application are a small queue with a real share moved: 40 to 300 applications and 15 to 20% shortlisted is a person reading and deciding.</p>
+
+  <h2>What this page is not saying</h2>
+  <p class="sub">It does not say hirist hides pay. 96.6% of active postings publish a band, which is why this page can exist at all. It does not say every junior is underpaid: it says the average ask in a band sits below the published floor of the postings that want that band, by 3.9 LPA at the bottom and 0.1 LPA at the top. The gap closes as experience rises, which is exactly what you would expect if the problem is practice at asking rather than the market.</p>"""
+
+    script = """
+  <script>
+  (function () {
+    var bands = """ + calc + """;
+    var yrs = document.getElementById('yrs');
+    var cur = document.getElementById('cur');
+    var out = document.getElementById('out');
+    function money(v) { return (Math.round(v * 10) / 10).toFixed(1); }
+    function render() {
+      var b = bands.filter(function (x) { return x.label === yrs.value; })[0];
+      var you = parseFloat(cur.value || '0');
+      var ask = Math.round(b.floor_lpa + 1.5);
+      var sentence = 'I am at ' + money(you) + ' LPA on ' + b.label + ' years. The postings at this level publish a floor of ' +
+        b.floor_lpa + ' LPA and a top of ' + b.top_lpa + '. I am asking for ' + ask + ', which is inside the band you already published.';
+      out.innerHTML =
+        '<div class="calc-grid">' +
+        '<div class="cell"><div class="n">' + b.floor_lpa + ' to ' + b.top_lpa + '</div><div class="l">published band at ' + b.label + ' years, LPA</div></div>' +
+        '<div class="cell"><div class="n">' + b.candidates_per_posting + '</div><div class="l">candidates per posting at this level</div></div>' +
+        '<div class="cell"><div class="n">' + b.avg_apps + '</div><div class="l">applications on an average posting here</div></div>' +
+        '<div class="cell"><div class="n ' + (you < b.floor_lpa ? 'bad' : 'mid') + '">' + (you < b.floor_lpa ? money(b.floor_lpa - you) : '0.0') + '</div><div class="l">LPA below the floor you are currently at</div></div>' +
+        '</div>' +
+        '<div class="say"><b>Say this:</b> ' + sentence + '</div>';
+    }
+    yrs.addEventListener('change', render);
+    cur.addEventListener('input', render);
+    render();
+  })();
+  </script>"""
+    (DOCS / "junior.html").write_text(page(
+        "The junior pricing page", "the entry / junior pricing", body + script,
+        prov_line(d, "Tool: <code>run_sql</code> over active postings and candidate profiles grouped by experience band, plus companies hiring at one year or less")))
+
+
+
+
+def build_testbar():
+    d = load("testbar.json")
+    postings = d["postings"]
+    calc = json.dumps(postings)
+    body = """
+  <h1>Test me on the real job, and score me against its bar.</h1>
+  <p class="sub">Pick a real posting. The questions come from that posting's own requirement lines, not from a role family. Answer them, and this page scores your answers against what that posting asks for: which of its requirements you named, whether you gave a number, and what you never mentioned at all. The point is not a grade. It is the list of things this posting wants that your answer left out.</p>
+
+  <div class="calc">
+    <div class="calc-row">
+      <label>Posting
+        <select id="job"></select>
+      </label>
+    </div>
+    <div id="meta" class="sub" style="margin:10px 0 0;font-size:12px"></div>
+  </div>
+
+  <div id="qs"></div>
+
+  <div class="calc">
+    <button id="score" class="btn">Score my answers against this posting</button>
+    <div id="out"></div>
+  </div>
+
+  <h2>How the score works, exactly</h2>
+  <p class="sub">Coverage is the share of this posting's own requirement words that appear in your answers: the technologies it names, matched on whole words. Evidence is whether you gave at least one number. Result is whether you named an outcome rather than an activity. Coverage is 60% of the score, evidence and result 20% each. It is a keyword check, not a judgement of your answer, and it says so on the result. The questions and the words come from the posting; nothing here is generated by a model.</p>
+  <p class="sub">This is deliberately different from the voice screen: that one scores how you speak, this one scores whether you answered this posting. Same posting, two different questions about you.</p>"""
+
+    script = """
+  <script>
+  (function () {
+    var data = """ + calc + """;
+    var job = document.getElementById('job');
+    var meta = document.getElementById('meta');
+    var qs = document.getElementById('qs');
+    var out = document.getElementById('out');
+    data.forEach(function (p, i) {
+      var o = document.createElement('option');
+      o.value = i; o.textContent = p.title + ' / ' + p.company;
+      job.appendChild(o);
+    });
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+    function render() {
+      var p = data[job.value];
+      var band = (p.band_lpa && p.band_lpa[0] != null) ? (p.band_lpa[0] + ' to ' + p.band_lpa[1] + ' LPA') : 'no band published';
+      meta.innerHTML = 'real posting, ' + p.applied.toLocaleString() + ' applications, ' + band +
+        ' / this posting names: ' + p.tokens.join(', ');
+      qs.innerHTML = p.questions.map(function (q, i) {
+        return '<div class="q"><div class="qh">' + (i + 1) + '. ' + esc(q.question) + '</div>' +
+          '<div class="listen">from the posting: ' + esc(q.jd_line.slice(0, 180)) + ' / listen for: ' + esc(q.listen_for) + '</div>' +
+          '<textarea class="ans" data-i="' + i + '" rows="3" placeholder="Answer in your own words. A number and a result count for more than a long answer."></textarea></div>';
+      }).join('');
+      out.innerHTML = '';
+    }
+    function score() {
+      var p = data[job.value];
+      var text = Array.prototype.slice.call(document.querySelectorAll('.ans')).map(function (t) { return t.value; }).join(' ').toLowerCase();
+      var hit = p.tokens.filter(function (t) { return new RegExp('(?<![a-z])' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![a-z])').test(text); });
+      var missing = p.tokens.filter(function (t) { return hit.indexOf(t) === -1; });
+      var words = text.trim() ? text.trim().split(/\s+/).length : 0;
+      var hasNumber = /\d/.test(text);
+      var hasResult = /(reduced|cut|improved|increased|shipped|saved|from \d|to \d|%|percent|seconds|ms|latency)/.test(text);
+      var coverage = p.tokens.length ? hit.length / p.tokens.length : 0;
+      var s = Math.round(60 * coverage + (hasNumber ? 20 : 0) + (hasResult ? 20 : 0));
+      var verdict = s >= 75 ? 'strong for this posting' : s >= 45 ? 'partly answers this posting' : 'does not answer this posting yet';
+      out.innerHTML = '<div class="calc-grid">' +
+        '<div class="cell"><div class="n ' + (s >= 75 ? 'mid' : s >= 45 ? '' : 'bad') + '">' + s + '</div><div class="l">out of 100 against this posting</div></div>' +
+        '<div class="cell"><div class="n">' + hit.length + ' of ' + p.tokens.length + '</div><div class="l">requirement words you named</div></div>' +
+        '<div class="cell"><div class="n ' + (hasNumber ? 'mid' : 'bad') + '">' + (hasNumber ? 'yes' : 'no') + '</div><div class="l">gave a number</div></div>' +
+        '<div class="cell"><div class="n ' + (hasResult ? 'mid' : 'bad') + '">' + (hasResult ? 'yes' : 'no') + '</div><div class="l">named a result</div></div>' +
+        '</div>' +
+        '<div class="say"><b>' + verdict + '.</b> ' + words + ' words.' +
+        (missing.length ? ' You never mentioned: <b>' + missing.join(', ') + '</b>. Those are the words this posting uses, so say them or say why they do not apply to you.' : ' You named every requirement this posting uses.') +
+        '</div>' +
+        '<p class="sub" style="font-size:12px;margin-top:10px">A keyword check, not a judgement: it cannot tell a good answer from a well-worded empty one. It can tell you what this posting asks for that you did not say.</p>';
+    }
+    job.addEventListener('change', render);
+    document.getElementById('score').addEventListener('click', score);
+    render();
+  })();
+  </script>"""
+    (DOCS / "testbar.html").write_text(page(
+        "Test me on the real job", "the entry / test me on the real job", body + script,
+        prov_line(d, "Tools: <code>get_job</code> for the posting text, keyword rules in <code>tools/questions.py</code> for the questions, a fixed vocabulary for the requirement words")))
+
+
+
 def build_index():
     ghost = load("ghost.json"); fit = load("fit.json"); counter = load("counter.json"); fix = load("fixline.json")
     notice = load("notice.json")
     never = sum(1 for j in ghost["jobs"] if not j["moved"])
+    answers = load("answers.json")
+    junior = load("junior.json")
     cards = [
-        ("notice.html", "The notice-period filter", f"{notice['buckets'][-1]['count']} of {notice['postings_read']} postings never mention a joining date, and only {notice['buckets'][0]['count'] + notice['buckets'][1]['count']} will wait 60 days or more. The field no board carries.", "bet"),
-        ("ghost.html", "Ghost check", f"{never} of 8 real postings never moved a single applicant. Days listed, applications, opened, shortlisted, rejected, on one screen.", ""),
+        ("junior.html", "The junior pricing page", f"The band floor at your experience against what candidates there actually ask. {junior['bands'][0]['gap_lpa']} LPA left on the table at the bottom, and {junior['bands'][0]['candidates_per_posting']} candidates per posting. Set your years, get the number and the sentence.", "entry"),
+        ("testbar.html", "Test me on the real job", "Pick a real posting, answer its own five questions, and get scored against the requirements that posting uses, with the words you never said listed back to you.", "start"),
+        ("answers.html", "Who actually answers", f"{answers['summary']['five_plus']} of {answers['summary']['companies']:,} companies that took 50 or more applications shortlisted 5% or more. The employer half of the same argument.", ""),
+        ("ghost.html", "Ghost check", f"{sum(1 for j in ghost['jobs'] if not j['moved'])} of 8 real postings never moved a single applicant. Days listed, applications, opened, shortlisted, rejected, on one screen.", ""),
         ("fixline.html", "The one-line fix", "The highest-cost rule against his resume, the posting line that caused it, and the one line to add. The score after, in points.", ""),
         ("fit.html", "Fit without the title", f"{fit['summary']['hidden_pct']}% of Python and FastAPI postings are hidden by a title filter, and {fit['summary']['hidden_within_reach']} of the hidden ones ask for three years or less.", ""),
         ("counter.html", "The counter-offer card", f"Band {counter['counter']['band_min_lpa']} to {counter['counter']['band_max_lpa']} LPA, 75th percentile ask {counter['counter']['candidate_p75_lpa']}, and the number to say out loud.", ""),
-        ("testme.html", "Test me on the real job", "Five interview questions built from a posting's own requirement lines, with what a strong answer names. No model involved.", ""),
+        ("notice.html", "The notice-period filter (evidence, not a product)", f"{notice['buckets'][-1]['count']} of {notice['postings_read']} postings never mention a joining date and exactly one will wait 60 days. No board carries the field, and almost no employer fills it in.", ""),
     ]
     html_cards = "".join(f"""
   <div class="card">
-    <div class="t"><a href="{f}">{esc(t)}</a>{' <span class="flag yes">start here</span>' if tag else ''}</div>
+    <div class="t"><a href="{f}">{esc(t)}</a>{' <span class="flag entry">the entry</span>' if tag == "entry" else (' <span class="flag yes">start here</span>' if tag == "start" else '')}</div>
     <p style="margin:6px 0 0" class="sub">{esc(d)}</p>
   </div>""" for f, t, d, tag in cards)
     body = f"""
-  <h1>Labs: six ideas, one screen each.</h1>
+  <h1>Labs: eight ideas, one screen each.</h1>
   <p class="sub">These are separate from the five main builds. Each one is a single page over data already pulled from the hirist MCP, no server, no model call, no key. Any of them can be cut without touching the others.</p>
   {html_cards}"""
     (DOCS / "index.html").write_text(page(
@@ -335,7 +578,7 @@ def build_index():
 
 def main():
     DOCS.mkdir(exist_ok=True)
-    build_index(); build_ghost(); build_fixline(); build_fit(); build_counter(); build_testme(); build_notice()
+    build_index(); build_ghost(); build_fixline(); build_fit(); build_counter(); build_testme(); build_notice(); build_answers(); build_junior(); build_testbar()
     print("built", len(list(DOCS.glob("*.html"))), "pages")
 
 

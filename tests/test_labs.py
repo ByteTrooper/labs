@@ -89,8 +89,52 @@ class TestNotice(unittest.TestCase):
             self.assertEqual(classify(text)["bucket"], want, text)
 
 
+class TestAnswers(unittest.TestCase):
+    def test_bands_cover_every_company_once(self):
+        d = load("answers.json")
+        self.assertEqual(sum(b["companies"] for b in d["bands"]), d["summary"]["companies"])
+        self.assertEqual(d["bands"][0]["shortlisted"], 0)
+
+    def test_top_rows_are_real_counts(self):
+        for c in load("answers.json")["top"]:
+            self.assertGreaterEqual(c["applications"], 50, c["company"])
+            self.assertLessEqual(c["shortlisted"], c["applications"], c["company"])
+            self.assertGreater(c["shortlist_pct"], 0, c["company"])
+
+
+class TestJunior(unittest.TestCase):
+    def test_bands_are_ordered_and_gaps_match(self):
+        d = load("junior.json")
+        bands = d["bands"]
+        self.assertEqual([b["label"] for b in bands], ["0 to 1", "2 to 3", "4 to 5", "6 to 8", "9 or more"])
+        for b in bands:
+            self.assertLess(b["floor_lpa"], b["top_lpa"], b["label"])
+            self.assertAlmostEqual(b["gap_lpa"], round(b["floor_lpa"] - b["avg_ask_lpa"], 1), places=1)
+
+    def test_the_bottom_is_the_crowded_band(self):
+        bands = load("junior.json")["bands"]
+        self.assertEqual(max(bands, key=lambda b: b["avg_apps"])["label"], "0 to 1")
+        self.assertEqual(max(bands, key=lambda b: b["candidates_per_posting"])["label"], "0 to 1")
+
+
+class TestTestbar(unittest.TestCase):
+    def test_every_posting_has_questions_and_words(self):
+        d = load("testbar.json")
+        self.assertEqual(len(d["postings"]), 8)
+        for p in d["postings"]:
+            self.assertEqual(len(p["questions"]), 5, p["title"])
+            self.assertGreaterEqual(len(p["tokens"]), 3, p["title"])
+
+    def test_java_is_not_counted_inside_javascript(self):
+        for p in load("testbar.json")["postings"]:
+            if "javascript" in p["tokens"]:
+                self.assertNotIn("java", p["tokens"], p["title"])
+
+
 class TestPages(unittest.TestCase):
-    pages = ["index.html", "ghost.html", "fixline.html", "fit.html", "counter.html", "testme.html", "notice.html"]
+    pages = ["index.html", "ghost.html", "fixline.html", "fit.html", "counter.html", "testme.html",
+             "notice.html", "answers.html", "junior.html", "testbar.html"]
+    scripted = {"junior.html", "testbar.html"}
 
     def read(self, name):
         with open(os.path.join(DOCS, name), encoding="utf-8") as f:
@@ -106,7 +150,9 @@ class TestPages(unittest.TestCase):
         for name in self.pages:
             html = self.read(name)
             self.assertNotRegex(html, r'<script[^>]+src="http', name)
-            self.assertNotIn("<script", html, name)
+            if name not in self.scripted:
+                self.assertNotIn("<script", html, name)
+            self.assertNotRegex(html, r"fetch\(|XMLHttpRequest|import\s*\(", name)
             self.assertNotIn("HIRIST_TOKEN", html, name)
             self.assertNotRegex(html, r"(?i)(api[_-]?key|token)\s*[:=]\s*['\"]?[A-Za-z0-9_\-]{12,}", name)
 

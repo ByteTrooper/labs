@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test me on the real job</title>
+<style>
+  :root { --bg:#0b0d10; --panel:#12161b; --line:#232a33; --text:#e6edf3; --muted:#8b96a5;
+          --green:#3fb950; --amber:#d29922; --red:#f85149; --accent:#58a6ff; --violet:#a371f7; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:15px/1.62 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  .wrap { max-width:900px; margin:0 auto; padding:40px 22px 80px; }
+  .eyebrow { font:600 12px/1 ui-monospace,Menlo,monospace; letter-spacing:.16em;
+             text-transform:uppercase; color:var(--violet); }
+  h1 { font-size:30px; line-height:1.16; margin:14px 0 8px; letter-spacing:-.02em; }
+  h2 { font-size:17px; margin:34px 0 10px; }
+  p { margin:0 0 10px; }
+  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+  .sub { color:var(--muted); max-width:700px; }
+  .prov { border:1px solid #2b2140; background:#161022; color:#c0aee8; border-radius:10px;
+          padding:10px 14px; font:12px/1.6 ui-monospace,Menlo,monospace; margin:16px 0 24px; }
+  .big { display:flex; gap:14px; flex-wrap:wrap; margin:18px 0 8px; }
+  .stat { border:1px solid var(--line); background:var(--panel); border-radius:10px; padding:12px 16px; min-width:150px; }
+  .stat b { display:block; font:700 26px/1.1 ui-monospace,Menlo,monospace; }
+  .stat span { color:var(--muted); font-size:12px; }
+  .card { border:1px solid var(--line); background:var(--panel); border-radius:12px;
+          padding:14px 16px; margin-bottom:10px; }
+  .card .t { font-weight:600; }
+  .card .m { color:var(--muted); font-size:12px; margin-top:2px; }
+  .row { display:flex; gap:18px; flex-wrap:wrap; margin-top:8px;
+         font:12px/1.6 ui-monospace,Menlo,monospace; color:#aab4c0; }
+  .row b { color:var(--text); }
+  .flag { font:600 11px/1 ui-monospace,Menlo,monospace; padding:3px 7px; border-radius:999px; }
+  .flag.no { background:#3d1418; color:#ff8b86; }
+  .flag.yes { background:#132b1a; color:#5fd47a; }
+  .flag.entry { background:#1f2a44; color:#8ab4ff; }
+  .quote { border-left:2px solid var(--line); padding-left:12px; color:#9aa5b1;
+           font:12px/1.6 ui-monospace,Menlo,monospace; margin:8px 0; }
+  .fix { border:1px solid #1b3557; background:#0f1c2e; border-radius:8px; padding:10px 12px;
+         color:#cfe3fb; margin:8px 0; }
+  details { border:1px solid var(--line); background:var(--panel); border-radius:10px;
+            padding:12px 14px; margin-bottom:8px; }
+  summary { cursor:pointer; font-weight:600; }
+  ol { margin:8px 0 0 18px; padding:0; } li { margin-bottom:8px; }
+  .listen { color:var(--muted); font-size:12px; }
+  .bars { margin:6px 0 4px; }
+  .barrow { display:grid; grid-template-columns:230px 1fr 44px; gap:10px; align-items:center;
+            font:12px/1.9 ui-monospace,Menlo,monospace; color:#aab4c0; }
+  .bt { background:#1a1f26; border-radius:4px; height:9px; display:block; overflow:hidden; }
+  .bf { display:block; height:9px; background:linear-gradient(90deg,#a371f7,#58a6ff); }
+  .bn { text-align:right; color:var(--text); }
+  .calc { border:1px solid #2b2140; background:#12161b; border-radius:12px; padding:16px 18px; margin:18px 0 8px; }
+  .calc-row { display:flex; gap:18px; flex-wrap:wrap; }
+  .calc-row label { display:flex; flex-direction:column; gap:6px; font:600 11px/1.4 ui-monospace,Menlo,monospace;
+                    letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .calc-row select, .calc-row input { background:#0b0d10; color:var(--text); border:1px solid var(--line);
+                    border-radius:8px; padding:8px 10px; font:15px/1.4 ui-sans-serif,system-ui,sans-serif; min-width:170px; }
+  .calc-grid { display:flex; gap:14px; flex-wrap:wrap; margin:16px 0 4px; }
+  .calc-grid .cell { border:1px solid var(--line); background:#0f1318; border-radius:10px; padding:10px 14px; min-width:150px; }
+  .calc-grid .n { font:700 22px/1.1 ui-monospace,Menlo,monospace; }
+  .calc-grid .n.bad { color:var(--red); } .calc-grid .n.mid { color:var(--green); }
+  .calc-grid .l { color:var(--muted); font-size:12px; }
+  .q { border:1px solid var(--line); background:var(--panel); border-radius:12px; padding:14px 16px; margin-bottom:10px; }
+  .q .qh { font-weight:600; margin-bottom:6px; }
+  .q textarea { width:100%; background:#0b0d10; color:var(--text); border:1px solid var(--line); border-radius:8px;
+                padding:10px; font:14px/1.5 ui-sans-serif,system-ui,sans-serif; margin-top:8px; resize:vertical; }
+  .btn { background:#1f6feb; color:#fff; border:0; border-radius:8px; padding:10px 16px; font:600 14px/1 ui-sans-serif,system-ui,sans-serif; cursor:pointer; }
+  .btn:hover { background:#2a7ff5; }
+  .say { border:1px solid #1b3557; background:#0f1c2e; color:#cfe3fb; border-radius:8px; padding:12px 14px; margin-top:10px; font-size:14px; }
+  footer { margin-top:40px; padding-top:18px; border-top:1px solid var(--line);
+           font:12px/1.7 ui-monospace,Menlo,monospace; color:#6f7b8a; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">the entry / test me on the real job</div>
+  
+  <h1>Test me on the real job, and score me against its bar.</h1>
+  <p class="sub">Pick a real posting. The questions come from that posting's own requirement lines, not from a role family. Answer them, and this page scores your answers against what that posting asks for: which of its requirements you named, whether you gave a number, and what you never mentioned at all. The point is not a grade. It is the list of things this posting wants that your answer left out.</p>
+
+  <div class="calc">
+    <div class="calc-row">
+      <label>Posting
+        <select id="job"></select>
+      </label>
+    </div>
+    <div id="meta" class="sub" style="margin:10px 0 0;font-size:12px"></div>
+  </div>
+
+  <div id="qs"></div>
+
+  <div class="calc">
+    <button id="score" class="btn">Score my answers against this posting</button>
+    <div id="out"></div>
+  </div>
+
+  <h2>How the score works, exactly</h2>
+  <p class="sub">Coverage is the share of this posting's own requirement words that appear in your answers: the technologies it names, matched on whole words. Evidence is whether you gave at least one number. Result is whether you named an outcome rather than an activity. Coverage is 60% of the score, evidence and result 20% each. It is a keyword check, not a judgement of your answer, and it says so on the result. The questions and the words come from the posting; nothing here is generated by a model.</p>
+  <p class="sub">This is deliberately different from the voice screen: that one scores how you speak, this one scores whether you answered this posting. Same posting, two different questions about you.</p>
+  <script>
+  (function () {
+    var data = [{"id": 86857, "title": "TypeScript/React.js (1-9 yrs)", "company": "Selaverse Data", "band_lpa": [6, 53], "applied": 2376, "questions": [{"category": "performance", "jd_line": "Strong SQL skills on relational databases : Database design, performance improvements, monitoring, and scalability across different regions.", "question": "The line here is \"Strong SQL skills on relational databases : Database design, performance improvements, monitoring, and scalability across different regions\". Walk me through the last time you made something faster, with the number before and after.", "listen_for": "a measured before and after, not a claim of speed"}, {"category": "data", "jd_line": "Familiarity with database technologies, both relational (e.g., MySQL, PostgreSQL) and NoSQL (e.g., MongoDB, Cassandra)", "question": "You would be doing this: \"Familiarity with database technologies, both relational (e.g., MySQL, PostgreSQL) and NoSQL (e.g., MongoDB, Cassandra)\". Given a table of 1.4 million applications, how do you find the postings nobody ever opened?", "listen_for": "a group by, a filter on status, and a thought about the rows that never moved"}, {"category": "framework", "jd_line": "1+ years of experience with Node.js, TypeScript, and JavaScript", "question": "This posting names a framework: \"1+ years of experience with Node.js, TypeScript, and JavaScript\". You inherit an app in it with no tests and one bad deploy a week. What do you do in week one?", "listen_for": "a specific first move, in that framework, with why that order"}, {"category": "api", "jd_line": "Hands on experience in Java/SpringBoot API development", "question": "The integration line is \"Hands on experience in Java/SpringBoot API development\". The other side goes down for ten minutes. What does your caller see and what do you retry?", "listen_for": "a timeout, a retry policy, and what is safe to retry twice"}, {"category": "process", "jd_line": "Experience working collaboratively with Agile or Kanban development teams", "question": "This asks for \"Experience working collaboratively with Agile or Kanban development teams\". Tell me about a delivery you had to renegotiate, and what you said to the person waiting.", "listen_for": "the new date, the reason, and who was told before it slipped"}], "tokens": ["azure", "node", "typescript", "sql", "microservices", "mysql", "mongodb", "react", "javascript", "aws", "docker"]}, {"id": 13268, "title": "Frontend Developer - React.js Framework (0-2 yrs)", "company": "Kairopoint Networks", "band_lpa": [7, 15], "applied": 1945, "questions": [{"category": "performance", "jd_line": "Considers scalability, reliability and performance of systems/contexts affected when defining technical designs", "question": "The line here is \"Considers scalability, reliability and performance of systems/contexts affected when defining technical designs\". Walk me through the last time you made something faster, with the number before and after.", "listen_for": "a measured before and after, not a claim of speed"}, {"category": "framework", "jd_line": "Tech Stack : React.JS, HTML, CSS, Redux, React Native, and Golang or Next js is nice to have", "question": "This posting names a framework: \"Tech Stack : React.JS, HTML, CSS, Redux, React Native, and Golang or Next js is nice to have\". You inherit an app in it with no tests and one bad deploy a week. What do you do in week one?", "listen_for": "a specific first move, in that framework, with why that order"}, {"category": "api", "jd_line": "Have experience working with REST APIs, libraries, data model", "question": "The integration line is \"Have experience working with REST APIs, libraries, data model\". The other side goes down for ten minutes. What does your caller see and what do you retry?", "listen_for": "a timeout, a retry policy, and what is safe to retry twice"}, {"category": "ml", "jd_line": "Distributed databases, Machine learning Plus, Unix is also plus.", "question": "The model line is \"Distributed databases, Machine learning Plus, Unix is also plus\". How do you decide a model is good enough to ship?", "listen_for": "an evaluation set, a metric, and the case where it fails"}, {"category": "general", "jd_line": "About Kairopoint Networks :", "question": "The posting says: \"About Kairopoint Networks :\". Give me a concrete example from your own work that proves it.", "listen_for": "a specific situation, what you did, and the result in numbers"}], "tokens": ["react", "machine learning", "html", "css", "redux"]}, {"id": 64930, "title": "Principal Data Scientist/Senior Data Scientist/Data Scientist - NLP/Machine Learning (0-7 yrs)", "company": "Fernfield Global", "band_lpa": [10, 80], "applied": 1805, "questions": [{"category": "testing", "jd_line": "Natural Language Processing, Machine learning, Conceptual modeling, Statistical analysis, Predictive Modeling, and Hypothesis testing.", "question": "This posting asks you to \"Natural Language Processing, Machine learning, Conceptual modeling, Statistical analysis, Predictive Modeling, and Hypothesis testing\". Tell me about a test you wrote that caught a bug a reviewer would have missed.", "listen_for": "the test, the bug it caught, and what broke without it"}, {"category": "ml", "jd_line": "Principal Data Scientist / Sr Data Scientists /Data Scientist / Jr. Data Scientist / Data Science Intern / Machine Learning Engineer-Global Tech AI Health Startup.", "question": "The model line is \"Principal Data Scientist / Sr Data Scientists /Data Scientist / Jr. Data Scientist / Data Science Intern / Machine Learning Engineer-Global Tech ...\". How do you decide a model is good enough to ship?", "listen_for": "an evaluation set, a metric, and the case where it fails"}, {"category": "cloud", "jd_line": "Preferably in different programming languages such as Python, Tensor Flow, Keras, AWS (ML and DL), Numpy, and Pytorch.In addition the need to be familiar with disciplines as follows :", "question": "This line is about running it: \"Preferably in different programming languages such as Python, Tensor Flow, Keras, AWS (ML and DL), Numpy, and Pytorch.In addition the need to ...\". What does your deploy look like on a bad day?", "listen_for": "the rollback, the health check, and who is paged"}, {"category": "general", "jd_line": "Job Location : Delhi NCR, India.", "question": "The posting says: \"Job Location : Delhi NCR, India\". Give me a concrete example from your own work that proves it.", "listen_for": "a specific situation, what you did, and the result in numbers"}, {"category": "general", "jd_line": "Global HQ, Fernfield Global Global Technology Development and Innovation Center & Fernfield Global Global R and D, and AI Health Innovation Center in Delhi NCR.", "question": "The posting says: \"Global HQ, Fernfield Global Global Technology Development and Innovation Center & Fernfield Global Global R and D, and AI Health Innovation Center ...\". Give me a concrete example from your own work that proves it.", "listen_for": "a specific situation, what you did, and the result in numbers"}], "tokens": ["machine learning", "deep learning", "python", "aws", "pytorch", "nlp"]}, {"id": 87170, "title": "SQL/Python (1-16 yrs)", "company": "Selaverse Data", "band_lpa": [8, 84], "applied": 1729, "questions": [{"category": "performance", "jd_line": "Define KPIs to measure model performance", "question": "The line here is \"Define KPIs to measure model performance\". Walk me through the last time you made something faster, with the number before and after.", "listen_for": "a measured before and after, not a claim of speed"}, {"category": "data", "jd_line": "Proficiency with Python and SQL", "question": "You would be doing this: \"Proficiency with Python and SQL\". Given a table of 1.4 million applications, how do you find the postings nobody ever opened?", "listen_for": "a group by, a filter on status, and a thought about the rows that never moved"}, {"category": "ml", "jd_line": "Proven track record in the research, data science and engineering around building and shipping machine learning or statistical models that scale to high volumes of data (billions of data points)", "question": "The model line is \"Proven track record in the research, data science and engineering around building and shipping machine learning or statistical models that scale to ...\". How do you decide a model is good enough to ship?", "listen_for": "an evaluation set, a metric, and the case where it fails"}, {"category": "cloud", "jd_line": "Familiarity of large-scale distributed systems and related technologies such as Spark, Elasticsearch, Kubernetes, etc. is a plus", "question": "This line is about running it: \"Familiarity of large-scale distributed systems and related technologies such as Spark, Elasticsearch, Kubernetes, etc. is a plus\". What does your deploy look like on a bad day?", "listen_for": "the rollback, the health check, and who is paged"}, {"category": "general", "jd_line": "Role Area : Selaverse Data", "question": "The posting says: \"Role Area : Selaverse Data\". Give me a concrete example from your own work that proves it.", "listen_for": "a specific situation, what you did, and the result in numbers"}], "tokens": ["machine learning", "kubernetes", "python", "sql", "aws", "spark", "pytorch", "tensorflow", "jenkins"]}, {"id": 123984, "title": "Software Developer - Python/Django/Flask (1-3 yrs)", "company": "Magnatech Group", "band_lpa": [7, 10], "applied": 1533, "questions": [{"category": "testing", "jd_line": "Follow software design, development, testing and documentation best practices.", "question": "This posting asks you to \"Follow software design, development, testing and documentation best practices\". Tell me about a test you wrote that caught a bug a reviewer would have missed.", "listen_for": "the test, the bug it caught, and what broke without it"}, {"category": "performance", "jd_line": "Modify the software to fix errors, adapt it to new hardware, improve its performance, or upgrade interfaces.", "question": "The line here is \"Modify the software to fix errors, adapt it to new hardware, improve its performance, or upgrade interfaces\". Walk me through the last time you made something faster, with the number before and after.", "listen_for": "a measured before and after, not a claim of speed"}, {"category": "data", "jd_line": "Data engineering : Extract and parse data from online and local data sources; Clean up data, audit data for accuracy, consistency and completeness.", "question": "You would be doing this: \"Data engineering : Extract and parse data from online and local data sources; Clean up data, audit data for accuracy, consistency and ...\". Given a table of 1.4 million applications, how do you find the postings nobody ever opened?", "listen_for": "a group by, a filter on status, and a thought about the rows that never moved"}, {"category": "framework", "jd_line": "Application frameworks : React, React Native, Django.", "question": "This posting names a framework: \"Application frameworks : React, React Native, Django\". You inherit an app in it with no tests and one bad deploy a week. What do you do in week one?", "listen_for": "a specific first move, in that framework, with why that order"}, {"category": "api", "jd_line": "Data Integration technologies : RESTful APIs, AWS S3 and UI data uploads.", "question": "The integration line is \"Data Integration technologies : RESTful APIs, AWS S3 and UI data uploads\". The other side goes down for ten minutes. What does your caller see and what do you retry?", "listen_for": "a timeout, a retry policy, and what is safe to retry twice"}], "tokens": ["python", "django", "sql", "mongodb", "react", "aws", "data engineering", "flask", "mysql", "spark", "agile", "excel"]}, {"id": 122577, "title": "Deep Learning (0-4 yrs)", "company": "Paripath", "band_lpa": [13, 33], "applied": 1422, "questions": [{"category": "testing", "jd_line": "Own systems end-to-end including design, code, training, testing, deployment and iteration", "question": "This posting asks you to \"Own systems end-to-end including design, code, training, testing, deployment and iteration\". Tell me about a test you wrote that caught a bug a reviewer would have missed.", "listen_for": "the test, the bug it caught, and what broke without it"}, {"category": "process", "jd_line": "We are seeking a passionate research engineer to join our AI Research team. The AI Research team develops the cutting edge deep learning, NLP, search, and generative AI algorithms that power Company's Search and AI products. You'll work closely with a team of talented researchers and engineers to deliver scalable solutions for our world class AI powered search platform.", "question": "This asks for \"We are seeking a passionate research engineer to join our AI Research team. The AI Research team develops the cutting edge deep ...\". Tell me about a delivery you had to renegotiate, and what you said to the person waiting.", "listen_for": "the new date, the reason, and who was told before it slipped"}, {"category": "ml", "jd_line": "Primary Skills : Deep learning frameworks and libraries, like PyTorch, TensorFlow, Spacy and HuggingFace, Keras, GEN AI, NLP, ML", "question": "The model line is \"Primary Skills : Deep learning frameworks and libraries, like PyTorch, TensorFlow, Spacy and HuggingFace, Keras, GEN AI, NLP, ML\". How do you decide a model is good enough to ship?", "listen_for": "an evaluation set, a metric, and the case where it fails"}, {"category": "general", "jd_line": "Company is an AI-powered market intelligence search engine used by the largest and fastest-growing firms globally. Their mission is to democratize access to the world's most important content sets for market analysis. Their customers include 75% of the S&P 100, 70% of the top asset management firms, 76% of the leading consultancies, and the 20 largest pharmaceutical companies. Company helps knowledge professionals become dramatically more productive and gain an information edge by discovering critical data points and trends that others miss.", "question": "The posting says: \"Company is an AI-powered market intelligence search engine used by the largest and fastest-growing firms globally. Their mission is to democratize access ...\". Give me a concrete example from your own work that proves it.", "listen_for": "a specific situation, what you did, and the result in numbers"}, {"category": "general", "jd_line": "Total of $525M+ in VC funding - Series D funded in Jun'22 with a valuation of $1.7B", "question": "The posting says: \"Total of $525M+ in VC funding - Series D funded in Jun'22 with a valuation of $1.7B\". Give me a concrete example from your own work that proves it.", "listen_for": "a specific situation, what you did, and the result in numbers"}], "tokens": ["deep learning", "nlp", "machine learning", "pytorch", "tensorflow", "python"]}, {"id": 122144, "title": "Javascript (0-1 yrs)", "company": "Nimbupulse Cloud", "band_lpa": [3, 8], "applied": 1379, "questions": [{"category": "general", "jd_line": "The ideal candidate is a highly resourceful and innovative developer Nimbupulse Cloud . You must also possess a strong knowledge programming language.", "question": "The posting says: \"The ideal candidate is a highly resourceful and innovative developer Nimbupulse Cloud . You must also possess a strong knowledge programming language\". Give me a concrete example from your own work that proves it.", "listen_for": "a specific situation, what you did, and the result in numbers"}, {"category": "general", "jd_line": "Perform a mix of maintenance, enhancements, and new development as required", "question": "The posting says: \"Perform a mix of maintenance, enhancements, and new development as required\". Give me a concrete example from your own work that proves it.", "listen_for": "a specific situation, what you did, and the result in numbers"}, {"category": "general", "jd_line": "Work in a development role and with business intelligence applications", "question": "The posting says: \"Work in a development role and with business intelligence applications\". Give me a concrete example from your own work that proves it.", "listen_for": "a specific situation, what you did, and the result in numbers"}, {"category": "general", "jd_line": "Document features, technical specifications & infrastructure Responsibilities", "question": "The posting says: \"Document features, technical specifications & infrastructure Responsibilities\". Give me a concrete example from your own work that proves it.", "listen_for": "a specific situation, what you did, and the result in numbers"}, {"category": "general", "jd_line": "Work cross-functionally to convert business needs into technical specifications", "question": "The posting says: \"Work cross-functionally to convert business needs into technical specifications\". Give me a concrete example from your own work that proves it.", "listen_for": "a specific situation, what you did, and the result in numbers"}], "tokens": ["javascript", "html", "css"]}, {"id": 120864, "title": "HTML/CSS/Javascript (0-6 yrs)", "company": "Nimbupulse Cloud", "band_lpa": [4, 12], "applied": 1367, "questions": [{"category": "process", "jd_line": "As an UI/UX Developer, you will be part of a world-class, highly motivated, highly skilled team of Software developers who are committed to deliver carrier grade wireless equipment Management System to customers in various verticals starting from WISP/ISPs to Federal Governments.", "question": "This asks for \"As an UI/UX Developer, you will be part of a world-class, highly motivated, highly skilled team of Software developers who are committed ...\". Tell me about a delivery you had to renegotiate, and what you said to the person waiting.", "listen_for": "the new date, the reason, and who was told before it slipped"}, {"category": "ml", "jd_line": "Understand the limitations of our tech stack, business model and provide technical advice wherever necessary.", "question": "The model line is \"Understand the limitations of our tech stack, business model and provide technical advice wherever necessary\". How do you decide a model is good enough to ship?", "listen_for": "an evaluation set, a metric, and the case where it fails"}, {"category": "general", "jd_line": "You will be a natural at understanding human-computer interaction design (HCID), in producing elegant solutions.", "question": "The posting says: \"You will be a natural at understanding human-computer interaction design (HCID), in producing elegant solutions\". Give me a concrete example from your own work that proves it.", "listen_for": "a specific situation, what you did, and the result in numbers"}, {"category": "general", "jd_line": "Perform UI/UX development using Figma, Sketch and Axure.", "question": "The posting says: \"Perform UI/UX development using Figma, Sketch and Axure\". Give me a concrete example from your own work that proves it.", "listen_for": "a specific situation, what you did, and the result in numbers"}, {"category": "general", "jd_line": "Collaborate with the team and stakeholders to create design solution for new features.", "question": "The posting says: \"Collaborate with the team and stakeholders to create design solution for new features\". Give me a concrete example from your own work that proves it.", "listen_for": "a specific situation, what you did, and the result in numbers"}], "tokens": ["css", "html", "javascript"]}];
+    var job = document.getElementById('job');
+    var meta = document.getElementById('meta');
+    var qs = document.getElementById('qs');
+    var out = document.getElementById('out');
+    data.forEach(function (p, i) {
+      var o = document.createElement('option');
+      o.value = i; o.textContent = p.title + ' / ' + p.company;
+      job.appendChild(o);
+    });
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+    function render() {
+      var p = data[job.value];
+      var band = (p.band_lpa && p.band_lpa[0] != null) ? (p.band_lpa[0] + ' to ' + p.band_lpa[1] + ' LPA') : 'no band published';
+      meta.innerHTML = 'real posting, ' + p.applied.toLocaleString() + ' applications, ' + band +
+        ' / this posting names: ' + p.tokens.join(', ');
+      qs.innerHTML = p.questions.map(function (q, i) {
+        return '<div class="q"><div class="qh">' + (i + 1) + '. ' + esc(q.question) + '</div>' +
+          '<div class="listen">from the posting: ' + esc(q.jd_line.slice(0, 180)) + ' / listen for: ' + esc(q.listen_for) + '</div>' +
+          '<textarea class="ans" data-i="' + i + '" rows="3" placeholder="Answer in your own words. A number and a result count for more than a long answer."></textarea></div>';
+      }).join('');
+      out.innerHTML = '';
+    }
+    function score() {
+      var p = data[job.value];
+      var text = Array.prototype.slice.call(document.querySelectorAll('.ans')).map(function (t) { return t.value; }).join(' ').toLowerCase();
+      var hit = p.tokens.filter(function (t) { return new RegExp('(?<![a-z])' + t.replace(/[.*+?^${}()|[\]\]/g, '\$&') + '(?![a-z])').test(text); });
+      var missing = p.tokens.filter(function (t) { return hit.indexOf(t) === -1; });
+      var words = text.trim() ? text.trim().split(/\s+/).length : 0;
+      var hasNumber = /\d/.test(text);
+      var hasResult = /(reduced|cut|improved|increased|shipped|saved|from \d|to \d|%|percent|seconds|ms|latency)/.test(text);
+      var coverage = p.tokens.length ? hit.length / p.tokens.length : 0;
+      var s = Math.round(60 * coverage + (hasNumber ? 20 : 0) + (hasResult ? 20 : 0));
+      var verdict = s >= 75 ? 'strong for this posting' : s >= 45 ? 'partly answers this posting' : 'does not answer this posting yet';
+      out.innerHTML = '<div class="calc-grid">' +
+        '<div class="cell"><div class="n ' + (s >= 75 ? 'mid' : s >= 45 ? '' : 'bad') + '">' + s + '</div><div class="l">out of 100 against this posting</div></div>' +
+        '<div class="cell"><div class="n">' + hit.length + ' of ' + p.tokens.length + '</div><div class="l">requirement words you named</div></div>' +
+        '<div class="cell"><div class="n ' + (hasNumber ? 'mid' : 'bad') + '">' + (hasNumber ? 'yes' : 'no') + '</div><div class="l">gave a number</div></div>' +
+        '<div class="cell"><div class="n ' + (hasResult ? 'mid' : 'bad') + '">' + (hasResult ? 'yes' : 'no') + '</div><div class="l">named a result</div></div>' +
+        '</div>' +
+        '<div class="say"><b>' + verdict + '.</b> ' + words + ' words.' +
+        (missing.length ? ' You never mentioned: <b>' + missing.join(', ') + '</b>. Those are the words this posting uses, so say them or say why they do not apply to you.' : ' You named every requirement this posting uses.') +
+        '</div>' +
+        '<p class="sub" style="font-size:12px;margin-top:10px">A keyword check, not a judgement: it cannot tell a good answer from a well-worded empty one. It can tell you what this posting asks for that you did not say.</p>';
+    }
+    job.addEventListener('change', render);
+    document.getElementById('score').addEventListener('click', score);
+    render();
+  })();
+  </script>
+  <div class="prov">Real hirist MCP data, pulled 2026-12-19T09:30:44Z. Tools: <code>get_job</code> for the posting text, keyword rules in <code>tools/questions.py</code> for the questions, a fixed vocabulary for the requirement words. Saved as JSON in <code>data/</code> and rendered by <code>tools/build.py</code>. No model call and no key at page load.</div>
+  <footer><a href="index.html">labs</a> / <a href="https://bytetrooper.github.io/builds/">the five builds</a><br>Built by <a href="https://github.com/ByteTrooper/labs">labs</a>.
+  Jobs, skills, salaries and application outcomes are real hirist data. Company and institute names in that
+  dataset are fictional and are shown as they came back.</footer>
+</div>
+</body>
+</html>

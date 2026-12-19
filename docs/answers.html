@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who actually answers</title>
+<style>
+  :root { --bg:#0b0d10; --panel:#12161b; --line:#232a33; --text:#e6edf3; --muted:#8b96a5;
+          --green:#3fb950; --amber:#d29922; --red:#f85149; --accent:#58a6ff; --violet:#a371f7; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:15px/1.62 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  .wrap { max-width:900px; margin:0 auto; padding:40px 22px 80px; }
+  .eyebrow { font:600 12px/1 ui-monospace,Menlo,monospace; letter-spacing:.16em;
+             text-transform:uppercase; color:var(--violet); }
+  h1 { font-size:30px; line-height:1.16; margin:14px 0 8px; letter-spacing:-.02em; }
+  h2 { font-size:17px; margin:34px 0 10px; }
+  p { margin:0 0 10px; }
+  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+  .sub { color:var(--muted); max-width:700px; }
+  .prov { border:1px solid #2b2140; background:#161022; color:#c0aee8; border-radius:10px;
+          padding:10px 14px; font:12px/1.6 ui-monospace,Menlo,monospace; margin:16px 0 24px; }
+  .big { display:flex; gap:14px; flex-wrap:wrap; margin:18px 0 8px; }
+  .stat { border:1px solid var(--line); background:var(--panel); border-radius:10px; padding:12px 16px; min-width:150px; }
+  .stat b { display:block; font:700 26px/1.1 ui-monospace,Menlo,monospace; }
+  .stat span { color:var(--muted); font-size:12px; }
+  .card { border:1px solid var(--line); background:var(--panel); border-radius:12px;
+          padding:14px 16px; margin-bottom:10px; }
+  .card .t { font-weight:600; }
+  .card .m { color:var(--muted); font-size:12px; margin-top:2px; }
+  .row { display:flex; gap:18px; flex-wrap:wrap; margin-top:8px;
+         font:12px/1.6 ui-monospace,Menlo,monospace; color:#aab4c0; }
+  .row b { color:var(--text); }
+  .flag { font:600 11px/1 ui-monospace,Menlo,monospace; padding:3px 7px; border-radius:999px; }
+  .flag.no { background:#3d1418; color:#ff8b86; }
+  .flag.yes { background:#132b1a; color:#5fd47a; }
+  .flag.entry { background:#1f2a44; color:#8ab4ff; }
+  .quote { border-left:2px solid var(--line); padding-left:12px; color:#9aa5b1;
+           font:12px/1.6 ui-monospace,Menlo,monospace; margin:8px 0; }
+  .fix { border:1px solid #1b3557; background:#0f1c2e; border-radius:8px; padding:10px 12px;
+         color:#cfe3fb; margin:8px 0; }
+  details { border:1px solid var(--line); background:var(--panel); border-radius:10px;
+            padding:12px 14px; margin-bottom:8px; }
+  summary { cursor:pointer; font-weight:600; }
+  ol { margin:8px 0 0 18px; padding:0; } li { margin-bottom:8px; }
+  .listen { color:var(--muted); font-size:12px; }
+  .bars { margin:6px 0 4px; }
+  .barrow { display:grid; grid-template-columns:230px 1fr 44px; gap:10px; align-items:center;
+            font:12px/1.9 ui-monospace,Menlo,monospace; color:#aab4c0; }
+  .bt { background:#1a1f26; border-radius:4px; height:9px; display:block; overflow:hidden; }
+  .bf { display:block; height:9px; background:linear-gradient(90deg,#a371f7,#58a6ff); }
+  .bn { text-align:right; color:var(--text); }
+  .calc { border:1px solid #2b2140; background:#12161b; border-radius:12px; padding:16px 18px; margin:18px 0 8px; }
+  .calc-row { display:flex; gap:18px; flex-wrap:wrap; }
+  .calc-row label { display:flex; flex-direction:column; gap:6px; font:600 11px/1.4 ui-monospace,Menlo,monospace;
+                    letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .calc-row select, .calc-row input { background:#0b0d10; color:var(--text); border:1px solid var(--line);
+                    border-radius:8px; padding:8px 10px; font:15px/1.4 ui-sans-serif,system-ui,sans-serif; min-width:170px; }
+  .calc-grid { display:flex; gap:14px; flex-wrap:wrap; margin:16px 0 4px; }
+  .calc-grid .cell { border:1px solid var(--line); background:#0f1318; border-radius:10px; padding:10px 14px; min-width:150px; }
+  .calc-grid .n { font:700 22px/1.1 ui-monospace,Menlo,monospace; }
+  .calc-grid .n.bad { color:var(--red); } .calc-grid .n.mid { color:var(--green); }
+  .calc-grid .l { color:var(--muted); font-size:12px; }
+  .q { border:1px solid var(--line); background:var(--panel); border-radius:12px; padding:14px 16px; margin-bottom:10px; }
+  .q .qh { font-weight:600; margin-bottom:6px; }
+  .q textarea { width:100%; background:#0b0d10; color:var(--text); border:1px solid var(--line); border-radius:8px;
+                padding:10px; font:14px/1.5 ui-sans-serif,system-ui,sans-serif; margin-top:8px; resize:vertical; }
+  .btn { background:#1f6feb; color:#fff; border:0; border-radius:8px; padding:10px 16px; font:600 14px/1 ui-sans-serif,system-ui,sans-serif; cursor:pointer; }
+  .btn:hover { background:#2a7ff5; }
+  .say { border:1px solid #1b3557; background:#0f1c2e; color:#cfe3fb; border-radius:8px; padding:12px 14px; margin-top:10px; font-size:14px; }
+  footer { margin-top:40px; padding-top:18px; border-top:1px solid var(--line);
+           font:12px/1.7 ui-monospace,Menlo,monospace; color:#6f7b8a; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">labs / who actually answers</div>
+  
+  <h1>Who actually answers.</h1>
+  <p class="sub">The card on replyodds counts the companies that take fifty applications and move nobody. This is the other half: the 214 companies that do move people, ranked by the share of their applications they shortlisted, out of 5,472 companies with fifty or more applications.</p>
+  <div class="big">
+    <div class="stat"><b>5,472</b><span>companies with 50+ applications</span></div>
+    <div class="stat"><b>3,756</b><span>shortlisted nobody</span></div>
+    <div class="stat"><b>214</b><span>shortlisted 5% or more</span></div>
+    <div class="stat"><b>74</b><span>shortlisted 10% or more</span></div>
+  </div>
+  <p class="sub">The 74 companies that shortlisted a tenth of their applications or more took 23,632 applications between them and shortlisted 12,770 of them. That is half the shortlist traffic in the top band coming from 1.4% of the companies.</p>
+  <h2>Every company with fifty or more applications, by its own shortlist rate</h2>
+  <table><thead><tr><th>shortlisted</th><th>companies</th><th>applications</th><th>shortlisted</th></tr></thead><tbody><tr><td>shortlisted nobody</td><td class='money'>3,756</td><td class='money'>714,675</td><td class='money'>0</td></tr><tr><td>under 1%</td><td class='money'>668</td><td class='money'>334,810</td><td class='money'>1,368</td></tr><tr><td>1% to 5%</td><td class='money'>834</td><td class='money'>215,827</td><td class='money'>5,128</td></tr><tr><td>5% to 10%</td><td class='money'>140</td><td class='money'>30,051</td><td class='money'>2,093</td></tr><tr><td>10% or more</td><td class='money'>74</td><td class='money'>23,632</td><td class='money'>12,770</td></tr></tbody></table>
+  <h2>The twenty highest, and how many applications each took</h2>
+  <table><thead><tr><th>company</th><th>applications</th><th>shortlisted</th><th>recruiter touched</th><th>postings</th></tr></thead><tbody><tr><td><b>Rholane Solutions</b></td><td class='money'>8,706</td><td class='money'>95.46%</td><td class='money'>95.5%</td><td class='money'>8</td></tr><tr><td><b>Deltakart Data</b></td><td class='money'>446</td><td class='money'>94.39%</td><td class='money'>98.2%</td><td class='money'>13</td></tr><tr><td><b>Quantacloud</b></td><td class='money'>191</td><td class='money'>83.77%</td><td class='money'>84.3%</td><td class='money'>7</td></tr><tr><td><b>Galapulse</b></td><td class='money'>848</td><td class='money'>67.92%</td><td class='money'>71.6%</td><td class='money'>20</td></tr><tr><td><b>Pixamind Services</b></td><td class='money'>851</td><td class='money'>66.98%</td><td class='money'>71.4%</td><td class='money'>21</td></tr><tr><td><b>Brighthub Retail</b></td><td class='money'>1,058</td><td class='money'>51.51%</td><td class='money'>53.2%</td><td class='money'>3</td></tr><tr><td><b>Sumigen</b></td><td class='money'>660</td><td class='money'>49.39%</td><td class='money'>62.1%</td><td class='money'>19</td></tr><tr><td><b>Clarsphere Software</b></td><td class='money'>151</td><td class='money'>47.68%</td><td class='money'>90.7%</td><td class='money'>6</td></tr><tr><td><b>Novalhub Services</b></td><td class='money'>148</td><td class='money'>39.19%</td><td class='money'>39.2%</td><td class='money'>8</td></tr><tr><td><b>Kairohub Consulting</b></td><td class='money'>567</td><td class='money'>32.8%</td><td class='money'>70%</td><td class='money'>9</td></tr><tr><td><b>Dynalane Systems</b></td><td class='money'>66</td><td class='money'>31.82%</td><td class='money'>65.2%</td><td class='money'>7</td></tr><tr><td><b>Deltaix Innovations</b></td><td class='money'>61</td><td class='money'>29.51%</td><td class='money'>65.6%</td><td class='money'>13</td></tr><tr><td><b>Halogen Software</b></td><td class='money'>140</td><td class='money'>28.57%</td><td class='money'>47.9%</td><td class='money'>20</td></tr><tr><td><b>Merilane Software</b></td><td class='money'>142</td><td class='money'>25.35%</td><td class='money'>60.6%</td><td class='money'>18</td></tr><tr><td><b>Xylopulse Ventures</b></td><td class='money'>245</td><td class='money'>24.08%</td><td class='money'>85.3%</td><td class='money'>4</td></tr><tr><td><b>Fernzen Tech</b></td><td class='money'>187</td><td class='money'>22.99%</td><td class='money'>29.4%</td><td class='money'>7</td></tr><tr><td><b>Emberly Infotech</b></td><td class='money'>230</td><td class='money'>21.3%</td><td class='money'>40.4%</td><td class='money'>3</td></tr><tr><td><b>Metrosync Retail</b></td><td class='money'>113</td><td class='money'>21.24%</td><td class='money'>32.7%</td><td class='money'>4</td></tr><tr><td><b>Astrascape Infotech</b></td><td class='money'>62</td><td class='money'>20.97%</td><td class='money'>40.3%</td><td class='money'>2</td></tr><tr><td><b>Sablenest AI</b></td><td class='money'>91</td><td class='money'>19.78%</td><td class='money'>62.6%</td><td class='money'>5</td></tr></tbody></table>
+  <p class="sub">Read the rate with the volume. A company that shortlists 95% of 8,706 applications is marking a screening step, not choosing people, and the honest reading is that its status column means "seen", not "wanted". The companies worth a candidate's time are the ones with a high rate on a small queue: a hundred or two applications and a quarter of them shortlisted is a real filter being applied by a real person.</p>
+  <p class="sub">Company names are fictional in this dataset. The counts are the platform's own.</p>
+  <div class="prov">Real hirist MCP data, pulled 2026-12-19T09:57:15Z. Tool: <code>run_sql</code> over every company with 50 or more applications, grouped by its shortlist rate. Saved as JSON in <code>data/</code> and rendered by <code>tools/build.py</code>. No model call and no key at page load.</div>
+  <footer><a href="index.html">labs</a> / <a href="https://bytetrooper.github.io/builds/">the five builds</a><br>Built by <a href="https://github.com/ByteTrooper/labs">labs</a>.
+  Jobs, skills, salaries and application outcomes are real hirist data. Company and institute names in that
+  dataset are fictional and are shown as they came back.</footer>
+</div>
+</body>
+</html>

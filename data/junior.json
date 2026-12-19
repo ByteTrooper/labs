@@ -1,0 +1,232 @@
+{
+ "pulled_at": "2026-12-19T09:57:38Z",
+ "source": "hirist MCP (tool: run_sql, postings and candidates grouped by experience band, plus companies hiring at 0 to 1 years)",
+ "bands": [
+  {
+   "band": "a_0_1",
+   "label": "0 to 1",
+   "postings": 2205,
+   "applications": 217080,
+   "avg_apps": 98.4,
+   "floor_lpa": 10,
+   "top_lpa": 16.9,
+   "zero_app_postings": 6,
+   "candidates": 31789,
+   "avg_ask_lpa": 6.1,
+   "avg_current_lpa": 2.5,
+   "disclosed_postings": 2090,
+   "gap_lpa": 3.9,
+   "candidates_per_posting": 14.42
+  },
+  {
+   "band": "b_2_3",
+   "label": "2 to 3",
+   "postings": 17704,
+   "applications": 391374,
+   "avg_apps": 22.1,
+   "floor_lpa": 12.7,
+   "top_lpa": 21,
+   "zero_app_postings": 546,
+   "candidates": 21898,
+   "avg_ask_lpa": 9.5,
+   "avg_current_lpa": 6,
+   "disclosed_postings": 17137,
+   "gap_lpa": 3.2,
+   "candidates_per_posting": 1.24
+  },
+  {
+   "band": "c_4_5",
+   "label": "4 to 5",
+   "postings": 32941,
+   "applications": 260074,
+   "avg_apps": 7.9,
+   "floor_lpa": 16.6,
+   "top_lpa": 26.9,
+   "zero_app_postings": 4343,
+   "candidates": 19595,
+   "avg_ask_lpa": 13.7,
+   "avg_current_lpa": 9.1,
+   "disclosed_postings": 32011,
+   "gap_lpa": 2.9,
+   "candidates_per_posting": 0.59
+  },
+  {
+   "band": "d_6_8",
+   "label": "6 to 8",
+   "postings": 28459,
+   "applications": 154784,
+   "avg_apps": 5.4,
+   "floor_lpa": 23.1,
+   "top_lpa": 34.5,
+   "zero_app_postings": 5498,
+   "candidates": 11149,
+   "avg_ask_lpa": 20.5,
+   "avg_current_lpa": 14.7,
+   "disclosed_postings": 27416,
+   "gap_lpa": 2.6,
+   "candidates_per_posting": 0.39
+  },
+  {
+   "band": "e_9_plus",
+   "label": "9 or more",
+   "postings": 14406,
+   "applications": 92021,
+   "avg_apps": 6.4,
+   "floor_lpa": 35.1,
+   "top_lpa": 49.1,
+   "zero_app_postings": 2182,
+   "candidates": 15569,
+   "avg_ask_lpa": 35,
+   "avg_current_lpa": 27.9,
+   "disclosed_postings": 13829,
+   "gap_lpa": 0.1,
+   "candidates_per_posting": 1.08
+  }
+ ],
+ "employers": [
+  {
+   "company": "Rholane Solutions",
+   "fresher_postings": 8,
+   "applications": 8706,
+   "shortlisted": 8311,
+   "shortlist_pct": 95.46,
+   "touched_pct": 95.5,
+   "avg_band_top": 10
+  },
+  {
+   "company": "Deltakart Data",
+   "fresher_postings": 12,
+   "applications": 441,
+   "shortlisted": 417,
+   "shortlist_pct": 94.56,
+   "touched_pct": 98.2,
+   "avg_band_top": 34.7
+  },
+  {
+   "company": "Galapulse",
+   "fresher_postings": 16,
+   "applications": 816,
+   "shortlisted": 550,
+   "shortlist_pct": 67.4,
+   "touched_pct": 70.6,
+   "avg_band_top": 29.6
+  },
+  {
+   "company": "Pixamind Services",
+   "fresher_postings": 18,
+   "applications": 836,
+   "shortlisted": 557,
+   "shortlist_pct": 66.63,
+   "touched_pct": 70.9,
+   "avg_band_top": 33.6
+  },
+  {
+   "company": "Fernzen Tech",
+   "fresher_postings": 1,
+   "applications": 69,
+   "shortlisted": 43,
+   "shortlist_pct": 62.32,
+   "touched_pct": 65.2,
+   "avg_band_top": 14
+  },
+  {
+   "company": "Sumigen",
+   "fresher_postings": 12,
+   "applications": 501,
+   "shortlisted": 306,
+   "shortlist_pct": 61.08,
+   "touched_pct": 64.1,
+   "avg_band_top": 30
+  },
+  {
+   "company": "Brighthub Retail",
+   "fresher_postings": 3,
+   "applications": 1058,
+   "shortlisted": 545,
+   "shortlist_pct": 51.51,
+   "touched_pct": 53.2,
+   "avg_band_top": 11.1
+  },
+  {
+   "company": "Emberly Infotech",
+   "fresher_postings": 3,
+   "applications": 230,
+   "shortlisted": 49,
+   "shortlist_pct": 21.3,
+   "touched_pct": 40.4,
+   "avg_band_top": 6
+  },
+  {
+   "company": "Aerobit Innovations",
+   "fresher_postings": 2,
+   "applications": 136,
+   "shortlisted": 26,
+   "shortlist_pct": 19.12,
+   "touched_pct": 56.6,
+   "avg_band_top": 6
+  },
+  {
+   "company": "Ravastone AI",
+   "fresher_postings": 2,
+   "applications": 314,
+   "shortlisted": 60,
+   "shortlist_pct": 19.11,
+   "touched_pct": 89.8,
+   "avg_band_top": 21.9
+  },
+  {
+   "company": "Quillsphere Data",
+   "fresher_postings": 1,
+   "applications": 259,
+   "shortlisted": 48,
+   "shortlist_pct": 18.53,
+   "touched_pct": 87.6,
+   "avg_band_top": 24
+  },
+  {
+   "company": "Emberwise Solutions",
+   "fresher_postings": 2,
+   "applications": 67,
+   "shortlisted": 11,
+   "shortlist_pct": 16.42,
+   "touched_pct": 67.2,
+   "avg_band_top": 9
+  },
+  {
+   "company": "Solabyte Group",
+   "fresher_postings": 3,
+   "applications": 136,
+   "shortlisted": 22,
+   "shortlist_pct": 16.18,
+   "touched_pct": 63.2,
+   "avg_band_top": 6
+  },
+  {
+   "company": "Elaranet Consulting",
+   "fresher_postings": 2,
+   "applications": 69,
+   "shortlisted": 11,
+   "shortlist_pct": 15.94,
+   "touched_pct": 34.8,
+   "avg_band_top": 8.5
+  },
+  {
+   "company": "Orbitech",
+   "fresher_postings": 1,
+   "applications": 40,
+   "shortlisted": 6,
+   "shortlist_pct": 15,
+   "touched_pct": 55,
+   "avg_band_top": 10
+  },
+  {
+   "company": "Heliomind Partners",
+   "fresher_postings": 2,
+   "applications": 76,
+   "shortlisted": 11,
+   "shortlist_pct": 14.47,
+   "touched_pct": 38.2,
+   "avg_band_top": 13.5
+  }
+ ]
+}

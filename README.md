@@ -8,6 +8,8 @@ Live: https://bytetrooper.github.io/labs/
 
 | Lab | The question it answers |
 | --- | --- |
+| [The junior pricing page](https://bytetrooper.github.io/labs/junior.html) | The entry. Your years and salary against the band floor at that level, the queue you are joining, and the sentence to say. |
+| [Test me on the real job](https://bytetrooper.github.io/labs/testbar.html) | A real posting's own five questions, then a score against the requirements that posting uses, with the words you never said listed back. |
 | [The notice-period filter](https://bytetrooper.github.io/labs/notice.html) | Who will actually wait out a 60 or 90 day notice. Every posting read for its own words about joining. |
 | [Ghost check](https://bytetrooper.github.io/labs/ghost.html) | Which postings take resumes and never look at them? Days listed, applied, opened, shortlisted, rejected, and whether anyone was moved. |
 | [The one-line fix](https://bytetrooper.github.io/labs/fixline.html) | For each posting, the single line to add to the resume and the rule it removes. |
@@ -32,6 +34,8 @@ Every number is real output from the hirist MCP, pulled once on 2026-12-19 and c
 - `data/fit.json`: `search_jobs` with skills Python and FastAPI, all cities, five pages of 50 rows, every row
   kept. Pulled 2026-12-19T09:57:52Z.
 - `data/counter.json`: `skill_market_insights` for Python in Bengaluru.
+- `data/junior.json` and `data/testbar.json`: `run_sql` over postings and candidates by experience band, and `get_job` for the eight posting texts. Pulled 2026-12-19T09:57:38Z.
+- `data/answers.json`: `run_sql` over every company with 50 or more applications, ranked by the share it shortlisted.
 - `data/notice.json`: `search_jobs` for the candidate set (398 postings, Python and backend Java in Bengaluru),
   `get_job` for 318 of their texts, and `run_sql` for the platform totals. The other 80 hit the server's rate
   limit and are not counted; the page says so.
@@ -53,6 +57,8 @@ Nothing in the data. Two things are deliberate simplifications:
   the top of the published band. It is an arithmetic rule over real numbers, not advice from a recruiter.
 - The interview questions come from keyword rules in `tools/questions.py`, not from a model. The same posting
   always produces the same five questions.
+- The junior page does its arithmetic in the browser from committed numbers, with no network call. It does not claim hirist hides pay: 96.6% of active postings publish a band.
+- The test-me score is a keyword check over the posting's own requirement words plus "did you give a number" and "did you name a result". It is a proxy for whether an answer addressed this posting, not a judgement of the answer, and the page says so under the score.
 - The notice-period buckets come from a fixed lexicon in `tools/notice.py`. A posting that says nothing lands in
   "no constraint stated", never in "will wait". Every call shows the line it came from.
 

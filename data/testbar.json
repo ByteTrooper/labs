@@ -1,0 +1,413 @@
+{
+ "pulled_at": "2026-12-19T09:30:44Z",
+ "source": "hirist MCP (tool: get_job for each posting text, then a fixed keyword vocabulary and the question rules in tools/questions.py)",
+ "postings": [
+  {
+   "id": 86857,
+   "title": "TypeScript/React.js (1-9 yrs)",
+   "company": "Selaverse Data",
+   "band_lpa": [
+    6,
+    53
+   ],
+   "applied": 2376,
+   "questions": [
+    {
+     "category": "performance",
+     "jd_line": "Strong SQL skills on relational databases : Database design, performance improvements, monitoring, and scalability across different regions.",
+     "question": "The line here is \"Strong SQL skills on relational databases : Database design, performance improvements, monitoring, and scalability across different regions\". Walk me through the last time you made something faster, with the number before and after.",
+     "listen_for": "a measured before and after, not a claim of speed"
+    },
+    {
+     "category": "data",
+     "jd_line": "Familiarity with database technologies, both relational (e.g., MySQL, PostgreSQL) and NoSQL (e.g., MongoDB, Cassandra)",
+     "question": "You would be doing this: \"Familiarity with database technologies, both relational (e.g., MySQL, PostgreSQL) and NoSQL (e.g., MongoDB, Cassandra)\". Given a table of 1.4 million applications, how do you find the postings nobody ever opened?",
+     "listen_for": "a group by, a filter on status, and a thought about the rows that never moved"
+    },
+    {
+     "category": "framework",
+     "jd_line": "1+ years of experience with Node.js, TypeScript, and JavaScript",
+     "question": "This posting names a framework: \"1+ years of experience with Node.js, TypeScript, and JavaScript\". You inherit an app in it with no tests and one bad deploy a week. What do you do in week one?",
+     "listen_for": "a specific first move, in that framework, with why that order"
+    },
+    {
+     "category": "api",
+     "jd_line": "Hands on experience in Java/SpringBoot API development",
+     "question": "The integration line is \"Hands on experience in Java/SpringBoot API development\". The other side goes down for ten minutes. What does your caller see and what do you retry?",
+     "listen_for": "a timeout, a retry policy, and what is safe to retry twice"
+    },
+    {
+     "category": "process",
+     "jd_line": "Experience working collaboratively with Agile or Kanban development teams",
+     "question": "This asks for \"Experience working collaboratively with Agile or Kanban development teams\". Tell me about a delivery you had to renegotiate, and what you said to the person waiting.",
+     "listen_for": "the new date, the reason, and who was told before it slipped"
+    }
+   ],
+   "tokens": [
+    "azure",
+    "node",
+    "typescript",
+    "sql",
+    "microservices",
+    "mysql",
+    "mongodb",
+    "react",
+    "javascript",
+    "aws",
+    "docker"
+   ]
+  },
+  {
+   "id": 13268,
+   "title": "Frontend Developer - React.js Framework (0-2 yrs)",
+   "company": "Kairopoint Networks",
+   "band_lpa": [
+    7,
+    15
+   ],
+   "applied": 1945,
+   "questions": [
+    {
+     "category": "performance",
+     "jd_line": "Considers scalability, reliability and performance of systems/contexts affected when defining technical designs",
+     "question": "The line here is \"Considers scalability, reliability and performance of systems/contexts affected when defining technical designs\". Walk me through the last time you made something faster, with the number before and after.",
+     "listen_for": "a measured before and after, not a claim of speed"
+    },
+    {
+     "category": "framework",
+     "jd_line": "Tech Stack : React.JS, HTML, CSS, Redux, React Native, and Golang or Next js is nice to have",
+     "question": "This posting names a framework: \"Tech Stack : React.JS, HTML, CSS, Redux, React Native, and Golang or Next js is nice to have\". You inherit an app in it with no tests and one bad deploy a week. What do you do in week one?",
+     "listen_for": "a specific first move, in that framework, with why that order"
+    },
+    {
+     "category": "api",
+     "jd_line": "Have experience working with REST APIs, libraries, data model",
+     "question": "The integration line is \"Have experience working with REST APIs, libraries, data model\". The other side goes down for ten minutes. What does your caller see and what do you retry?",
+     "listen_for": "a timeout, a retry policy, and what is safe to retry twice"
+    },
+    {
+     "category": "ml",
+     "jd_line": "Distributed databases, Machine learning Plus, Unix is also plus.",
+     "question": "The model line is \"Distributed databases, Machine learning Plus, Unix is also plus\". How do you decide a model is good enough to ship?",
+     "listen_for": "an evaluation set, a metric, and the case where it fails"
+    },
+    {
+     "category": "general",
+     "jd_line": "About Kairopoint Networks :",
+     "question": "The posting says: \"About Kairopoint Networks :\". Give me a concrete example from your own work that proves it.",
+     "listen_for": "a specific situation, what you did, and the result in numbers"
+    }
+   ],
+   "tokens": [
+    "react",
+    "machine learning",
+    "html",
+    "css",
+    "redux"
+   ]
+  },
+  {
+   "id": 64930,
+   "title": "Principal Data Scientist/Senior Data Scientist/Data Scientist - NLP/Machine Learning (0-7 yrs)",
+   "company": "Fernfield Global",
+   "band_lpa": [
+    10,
+    80
+   ],
+   "applied": 1805,
+   "questions": [
+    {
+     "category": "testing",
+     "jd_line": "Natural Language Processing, Machine learning, Conceptual modeling, Statistical analysis, Predictive Modeling, and Hypothesis testing.",
+     "question": "This posting asks you to \"Natural Language Processing, Machine learning, Conceptual modeling, Statistical analysis, Predictive Modeling, and Hypothesis testing\". Tell me about a test you wrote that caught a bug a reviewer would have missed.",
+     "listen_for": "the test, the bug it caught, and what broke without it"
+    },
+    {
+     "category": "ml",
+     "jd_line": "Principal Data Scientist / Sr Data Scientists /Data Scientist / Jr. Data Scientist / Data Science Intern / Machine Learning Engineer-Global Tech AI Health Startup.",
+     "question": "The model line is \"Principal Data Scientist / Sr Data Scientists /Data Scientist / Jr. Data Scientist / Data Science Intern / Machine Learning Engineer-Global Tech ...\". How do you decide a model is good enough to ship?",
+     "listen_for": "an evaluation set, a metric, and the case where it fails"
+    },
+    {
+     "category": "cloud",
+     "jd_line": "Preferably in different programming languages such as Python, Tensor Flow, Keras, AWS (ML and DL), Numpy, and Pytorch.In addition the need to be familiar with disciplines as follows :",
+     "question": "This line is about running it: \"Preferably in different programming languages such as Python, Tensor Flow, Keras, AWS (ML and DL), Numpy, and Pytorch.In addition the need to ...\". What does your deploy look like on a bad day?",
+     "listen_for": "the rollback, the health check, and who is paged"
+    },
+    {
+     "category": "general",
+     "jd_line": "Job Location : Delhi NCR, India.",
+     "question": "The posting says: \"Job Location : Delhi NCR, India\". Give me a concrete example from your own work that proves it.",
+     "listen_for": "a specific situation, what you did, and the result in numbers"
+    },
+    {
+     "category": "general",
+     "jd_line": "Global HQ, Fernfield Global Global Technology Development and Innovation Center & Fernfield Global Global R and D, and AI Health Innovation Center in Delhi NCR.",
+     "question": "The posting says: \"Global HQ, Fernfield Global Global Technology Development and Innovation Center & Fernfield Global Global R and D, and AI Health Innovation Center ...\". Give me a concrete example from your own work that proves it.",
+     "listen_for": "a specific situation, what you did, and the result in numbers"
+    }
+   ],
+   "tokens": [
+    "machine learning",
+    "deep learning",
+    "python",
+    "aws",
+    "pytorch",
+    "nlp"
+   ]
+  },
+  {
+   "id": 87170,
+   "title": "SQL/Python (1-16 yrs)",
+   "company": "Selaverse Data",
+   "band_lpa": [
+    8,
+    84
+   ],
+   "applied": 1729,
+   "questions": [
+    {
+     "category": "performance",
+     "jd_line": "Define KPIs to measure model performance",
+     "question": "The line here is \"Define KPIs to measure model performance\". Walk me through the last time you made something faster, with the number before and after.",
+     "listen_for": "a measured before and after, not a claim of speed"
+    },
+    {
+     "category": "data",
+     "jd_line": "Proficiency with Python and SQL",
+     "question": "You would be doing this: \"Proficiency with Python and SQL\". Given a table of 1.4 million applications, how do you find the postings nobody ever opened?",
+     "listen_for": "a group by, a filter on status, and a thought about the rows that never moved"
+    },
+    {
+     "category": "ml",
+     "jd_line": "Proven track record in the research, data science and engineering around building and shipping machine learning or statistical models that scale to high volumes of data (billions of data points)",
+     "question": "The model line is \"Proven track record in the research, data science and engineering around building and shipping machine learning or statistical models that scale to ...\". How do you decide a model is good enough to ship?",
+     "listen_for": "an evaluation set, a metric, and the case where it fails"
+    },
+    {
+     "category": "cloud",
+     "jd_line": "Familiarity of large-scale distributed systems and related technologies such as Spark, Elasticsearch, Kubernetes, etc. is a plus",
+     "question": "This line is about running it: \"Familiarity of large-scale distributed systems and related technologies such as Spark, Elasticsearch, Kubernetes, etc. is a plus\". What does your deploy look like on a bad day?",
+     "listen_for": "the rollback, the health check, and who is paged"
+    },
+    {
+     "category": "general",
+     "jd_line": "Role Area : Selaverse Data",
+     "question": "The posting says: \"Role Area : Selaverse Data\". Give me a concrete example from your own work that proves it.",
+     "listen_for": "a specific situation, what you did, and the result in numbers"
+    }
+   ],
+   "tokens": [
+    "machine learning",
+    "kubernetes",
+    "python",
+    "sql",
+    "aws",
+    "spark",
+    "pytorch",
+    "tensorflow",
+    "jenkins"
+   ]
+  },
+  {
+   "id": 123984,
+   "title": "Software Developer - Python/Django/Flask (1-3 yrs)",
+   "company": "Magnatech Group",
+   "band_lpa": [
+    7,
+    10
+   ],
+   "applied": 1533,
+   "questions": [
+    {
+     "category": "testing",
+     "jd_line": "Follow software design, development, testing and documentation best practices.",
+     "question": "This posting asks you to \"Follow software design, development, testing and documentation best practices\". Tell me about a test you wrote that caught a bug a reviewer would have missed.",
+     "listen_for": "the test, the bug it caught, and what broke without it"
+    },
+    {
+     "category": "performance",
+     "jd_line": "Modify the software to fix errors, adapt it to new hardware, improve its performance, or upgrade interfaces.",
+     "question": "The line here is \"Modify the software to fix errors, adapt it to new hardware, improve its performance, or upgrade interfaces\". Walk me through the last time you made something faster, with the number before and after.",
+     "listen_for": "a measured before and after, not a claim of speed"
+    },
+    {
+     "category": "data",
+     "jd_line": "Data engineering : Extract and parse data from online and local data sources; Clean up data, audit data for accuracy, consistency and completeness.",
+     "question": "You would be doing this: \"Data engineering : Extract and parse data from online and local data sources; Clean up data, audit data for accuracy, consistency and ...\". Given a table of 1.4 million applications, how do you find the postings nobody ever opened?",
+     "listen_for": "a group by, a filter on status, and a thought about the rows that never moved"
+    },
+    {
+     "category": "framework",
+     "jd_line": "Application frameworks : React, React Native, Django.",
+     "question": "This posting names a framework: \"Application frameworks : React, React Native, Django\". You inherit an app in it with no tests and one bad deploy a week. What do you do in week one?",
+     "listen_for": "a specific first move, in that framework, with why that order"
+    },
+    {
+     "category": "api",
+     "jd_line": "Data Integration technologies : RESTful APIs, AWS S3 and UI data uploads.",
+     "question": "The integration line is \"Data Integration technologies : RESTful APIs, AWS S3 and UI data uploads\". The other side goes down for ten minutes. What does your caller see and what do you retry?",
+     "listen_for": "a timeout, a retry policy, and what is safe to retry twice"
+    }
+   ],
+   "tokens": [
+    "python",
+    "django",
+    "sql",
+    "mongodb",
+    "react",
+    "aws",
+    "data engineering",
+    "flask",
+    "mysql",
+    "spark",
+    "agile",
+    "excel"
+   ]
+  },
+  {
+   "id": 122577,
+   "title": "Deep Learning (0-4 yrs)",
+   "company": "Paripath",
+   "band_lpa": [
+    13,
+    33
+   ],
+   "applied": 1422,
+   "questions": [
+    {
+     "category": "testing",
+     "jd_line": "Own systems end-to-end including design, code, training, testing, deployment and iteration",
+     "question": "This posting asks you to \"Own systems end-to-end including design, code, training, testing, deployment and iteration\". Tell me about a test you wrote that caught a bug a reviewer would have missed.",
+     "listen_for": "the test, the bug it caught, and what broke without it"
+    },
+    {
+     "category": "process",
+     "jd_line": "We are seeking a passionate research engineer to join our AI Research team. The AI Research team develops the cutting edge deep learning, NLP, search, and generative AI algorithms that power Company's Search and AI products. You'll work closely with a team of talented researchers and engineers to deliver scalable solutions for our world class AI powered search platform.",
+     "question": "This asks for \"We are seeking a passionate research engineer to join our AI Research team. The AI Research team develops the cutting edge deep ...\". Tell me about a delivery you had to renegotiate, and what you said to the person waiting.",
+     "listen_for": "the new date, the reason, and who was told before it slipped"
+    },
+    {
+     "category": "ml",
+     "jd_line": "Primary Skills : Deep learning frameworks and libraries, like PyTorch, TensorFlow, Spacy and HuggingFace, Keras, GEN AI, NLP, ML",
+     "question": "The model line is \"Primary Skills : Deep learning frameworks and libraries, like PyTorch, TensorFlow, Spacy and HuggingFace, Keras, GEN AI, NLP, ML\". How do you decide a model is good enough to ship?",
+     "listen_for": "an evaluation set, a metric, and the case where it fails"
+    },
+    {
+     "category": "general",
+     "jd_line": "Company is an AI-powered market intelligence search engine used by the largest and fastest-growing firms globally. Their mission is to democratize access to the world's most important content sets for market analysis. Their customers include 75% of the S&P 100, 70% of the top asset management firms, 76% of the leading consultancies, and the 20 largest pharmaceutical companies. Company helps knowledge professionals become dramatically more productive and gain an information edge by discovering critical data points and trends that others miss.",
+     "question": "The posting says: \"Company is an AI-powered market intelligence search engine used by the largest and fastest-growing firms globally. Their mission is to democratize access ...\". Give me a concrete example from your own work that proves it.",
+     "listen_for": "a specific situation, what you did, and the result in numbers"
+    },
+    {
+     "category": "general",
+     "jd_line": "Total of $525M+ in VC funding - Series D funded in Jun'22 with a valuation of $1.7B",
+     "question": "The posting says: \"Total of $525M+ in VC funding - Series D funded in Jun'22 with a valuation of $1.7B\". Give me a concrete example from your own work that proves it.",
+     "listen_for": "a specific situation, what you did, and the result in numbers"
+    }
+   ],
+   "tokens": [
+    "deep learning",
+    "nlp",
+    "machine learning",
+    "pytorch",
+    "tensorflow",
+    "python"
+   ]
+  },
+  {
+   "id": 122144,
+   "title": "Javascript (0-1 yrs)",
+   "company": "Nimbupulse Cloud",
+   "band_lpa": [
+    3,
+    8
+   ],
+   "applied": 1379,
+   "questions": [
+    {
+     "category": "general",
+     "jd_line": "The ideal candidate is a highly resourceful and innovative developer Nimbupulse Cloud . You must also possess a strong knowledge programming language.",
+     "question": "The posting says: \"The ideal candidate is a highly resourceful and innovative developer Nimbupulse Cloud . You must also possess a strong knowledge programming language\". Give me a concrete example from your own work that proves it.",
+     "listen_for": "a specific situation, what you did, and the result in numbers"
+    },
+    {
+     "category": "general",
+     "jd_line": "Perform a mix of maintenance, enhancements, and new development as required",
+     "question": "The posting says: \"Perform a mix of maintenance, enhancements, and new development as required\". Give me a concrete example from your own work that proves it.",
+     "listen_for": "a specific situation, what you did, and the result in numbers"
+    },
+    {
+     "category": "general",
+     "jd_line": "Work in a development role and with business intelligence applications",
+     "question": "The posting says: \"Work in a development role and with business intelligence applications\". Give me a concrete example from your own work that proves it.",
+     "listen_for": "a specific situation, what you did, and the result in numbers"
+    },
+    {
+     "category": "general",
+     "jd_line": "Document features, technical specifications & infrastructure Responsibilities",
+     "question": "The posting says: \"Document features, technical specifications & infrastructure Responsibilities\". Give me a concrete example from your own work that proves it.",
+     "listen_for": "a specific situation, what you did, and the result in numbers"
+    },
+    {
+     "category": "general",
+     "jd_line": "Work cross-functionally to convert business needs into technical specifications",
+     "question": "The posting says: \"Work cross-functionally to convert business needs into technical specifications\". Give me a concrete example from your own work that proves it.",
+     "listen_for": "a specific situation, what you did, and the result in numbers"
+    }
+   ],
+   "tokens": [
+    "javascript",
+    "html",
+    "css"
+   ]
+  },
+  {
+   "id": 120864,
+   "title": "HTML/CSS/Javascript (0-6 yrs)",
+   "company": "Nimbupulse Cloud",
+   "band_lpa": [
+    4,
+    12
+   ],
+   "applied": 1367,
+   "questions": [
+    {
+     "category": "process",
+     "jd_line": "As an UI/UX Developer, you will be part of a world-class, highly motivated, highly skilled team of Software developers who are committed to deliver carrier grade wireless equipment Management System to customers in various verticals starting from WISP/ISPs to Federal Governments.",
+     "question": "This asks for \"As an UI/UX Developer, you will be part of a world-class, highly motivated, highly skilled team of Software developers who are committed ...\". Tell me about a delivery you had to renegotiate, and what you said to the person waiting.",
+     "listen_for": "the new date, the reason, and who was told before it slipped"
+    },
+    {
+     "category": "ml",
+     "jd_line": "Understand the limitations of our tech stack, business model and provide technical advice wherever necessary.",
+     "question": "The model line is \"Understand the limitations of our tech stack, business model and provide technical advice wherever necessary\". How do you decide a model is good enough to ship?",
+     "listen_for": "an evaluation set, a metric, and the case where it fails"
+    },
+    {
+     "category": "general",
+     "jd_line": "You will be a natural at understanding human-computer interaction design (HCID), in producing elegant solutions.",
+     "question": "The posting says: \"You will be a natural at understanding human-computer interaction design (HCID), in producing elegant solutions\". Give me a concrete example from your own work that proves it.",
+     "listen_for": "a specific situation, what you did, and the result in numbers"
+    },
+    {
+     "category": "general",
+     "jd_line": "Perform UI/UX development using Figma, Sketch and Axure.",
+     "question": "The posting says: \"Perform UI/UX development using Figma, Sketch and Axure\". Give me a concrete example from your own work that proves it.",
+     "listen_for": "a specific situation, what you did, and the result in numbers"
+    },
+    {
+     "category": "general",
+     "jd_line": "Collaborate with the team and stakeholders to create design solution for new features.",
+     "question": "The posting says: \"Collaborate with the team and stakeholders to create design solution for new features\". Give me a concrete example from your own work that proves it.",
+     "listen_for": "a specific situation, what you did, and the result in numbers"
+    }
+   ],
+   "tokens": [
+    "css",
+    "html",
+    "javascript"
+   ]
+  }
+ ]
+}

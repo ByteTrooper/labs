@@ -1,0 +1,206 @@
+{
+ "pulled_at": "2026-12-19T09:57:15Z",
+ "source": "hirist MCP (tool: run_sql, every company with 50 or more applications, ranked by the share it shortlisted)",
+ "bands": [
+  {
+   "band": "a_none",
+   "companies": 3756,
+   "applications": 714675,
+   "shortlisted": 0
+  },
+  {
+   "band": "b_under_1",
+   "companies": 668,
+   "applications": 334810,
+   "shortlisted": 1368
+  },
+  {
+   "band": "c_1_5",
+   "companies": 834,
+   "applications": 215827,
+   "shortlisted": 5128
+  },
+  {
+   "band": "d_5_10",
+   "companies": 140,
+   "applications": 30051,
+   "shortlisted": 2093
+  },
+  {
+   "band": "e_10_plus",
+   "companies": 74,
+   "applications": 23632,
+   "shortlisted": 12770
+  }
+ ],
+ "top": [
+  {
+   "company": "Rholane Solutions",
+   "applications": 8706,
+   "shortlisted": 8311,
+   "shortlist_pct": 95.46,
+   "touched_pct": 95.5,
+   "jobs": 8
+  },
+  {
+   "company": "Deltakart Data",
+   "applications": 446,
+   "shortlisted": 421,
+   "shortlist_pct": 94.39,
+   "touched_pct": 98.2,
+   "jobs": 13
+  },
+  {
+   "company": "Quantacloud",
+   "applications": 191,
+   "shortlisted": 160,
+   "shortlist_pct": 83.77,
+   "touched_pct": 84.3,
+   "jobs": 7
+  },
+  {
+   "company": "Galapulse",
+   "applications": 848,
+   "shortlisted": 576,
+   "shortlist_pct": 67.92,
+   "touched_pct": 71.6,
+   "jobs": 20
+  },
+  {
+   "company": "Pixamind Services",
+   "applications": 851,
+   "shortlisted": 570,
+   "shortlist_pct": 66.98,
+   "touched_pct": 71.4,
+   "jobs": 21
+  },
+  {
+   "company": "Brighthub Retail",
+   "applications": 1058,
+   "shortlisted": 545,
+   "shortlist_pct": 51.51,
+   "touched_pct": 53.2,
+   "jobs": 3
+  },
+  {
+   "company": "Sumigen",
+   "applications": 660,
+   "shortlisted": 326,
+   "shortlist_pct": 49.39,
+   "touched_pct": 62.1,
+   "jobs": 19
+  },
+  {
+   "company": "Clarsphere Software",
+   "applications": 151,
+   "shortlisted": 72,
+   "shortlist_pct": 47.68,
+   "touched_pct": 90.7,
+   "jobs": 6
+  },
+  {
+   "company": "Novalhub Services",
+   "applications": 148,
+   "shortlisted": 58,
+   "shortlist_pct": 39.19,
+   "touched_pct": 39.2,
+   "jobs": 8
+  },
+  {
+   "company": "Kairohub Consulting",
+   "applications": 567,
+   "shortlisted": 186,
+   "shortlist_pct": 32.8,
+   "touched_pct": 70,
+   "jobs": 9
+  },
+  {
+   "company": "Dynalane Systems",
+   "applications": 66,
+   "shortlisted": 21,
+   "shortlist_pct": 31.82,
+   "touched_pct": 65.2,
+   "jobs": 7
+  },
+  {
+   "company": "Deltaix Innovations",
+   "applications": 61,
+   "shortlisted": 18,
+   "shortlist_pct": 29.51,
+   "touched_pct": 65.6,
+   "jobs": 13
+  },
+  {
+   "company": "Halogen Software",
+   "applications": 140,
+   "shortlisted": 40,
+   "shortlist_pct": 28.57,
+   "touched_pct": 47.9,
+   "jobs": 20
+  },
+  {
+   "company": "Merilane Software",
+   "applications": 142,
+   "shortlisted": 36,
+   "shortlist_pct": 25.35,
+   "touched_pct": 60.6,
+   "jobs": 18
+  },
+  {
+   "company": "Xylopulse Ventures",
+   "applications": 245,
+   "shortlisted": 59,
+   "shortlist_pct": 24.08,
+   "touched_pct": 85.3,
+   "jobs": 4
+  },
+  {
+   "company": "Fernzen Tech",
+   "applications": 187,
+   "shortlisted": 43,
+   "shortlist_pct": 22.99,
+   "touched_pct": 29.4,
+   "jobs": 7
+  },
+  {
+   "company": "Emberly Infotech",
+   "applications": 230,
+   "shortlisted": 49,
+   "shortlist_pct": 21.3,
+   "touched_pct": 40.4,
+   "jobs": 3
+  },
+  {
+   "company": "Metrosync Retail",
+   "applications": 113,
+   "shortlisted": 24,
+   "shortlist_pct": 21.24,
+   "touched_pct": 32.7,
+   "jobs": 4
+  },
+  {
+   "company": "Astrascape Infotech",
+   "applications": 62,
+   "shortlisted": 13,
+   "shortlist_pct": 20.97,
+   "touched_pct": 40.3,
+   "jobs": 2
+  },
+  {
+   "company": "Sablenest AI",
+   "applications": 91,
+   "shortlisted": 18,
+   "shortlist_pct": 19.78,
+   "touched_pct": 62.6,
+   "jobs": 5
+  }
+ ],
+ "summary": {
+  "companies": 5472,
+  "never": 3756,
+  "ten_plus": 74,
+  "ten_plus_apps": 23632,
+  "ten_plus_short": 12770,
+  "five_plus": 214
+ }
+}

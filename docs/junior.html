@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The junior pricing page</title>
+<style>
+  :root { --bg:#0b0d10; --panel:#12161b; --line:#232a33; --text:#e6edf3; --muted:#8b96a5;
+          --green:#3fb950; --amber:#d29922; --red:#f85149; --accent:#58a6ff; --violet:#a371f7; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:15px/1.62 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  .wrap { max-width:900px; margin:0 auto; padding:40px 22px 80px; }
+  .eyebrow { font:600 12px/1 ui-monospace,Menlo,monospace; letter-spacing:.16em;
+             text-transform:uppercase; color:var(--violet); }
+  h1 { font-size:30px; line-height:1.16; margin:14px 0 8px; letter-spacing:-.02em; }
+  h2 { font-size:17px; margin:34px 0 10px; }
+  p { margin:0 0 10px; }
+  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+  .sub { color:var(--muted); max-width:700px; }
+  .prov { border:1px solid #2b2140; background:#161022; color:#c0aee8; border-radius:10px;
+          padding:10px 14px; font:12px/1.6 ui-monospace,Menlo,monospace; margin:16px 0 24px; }
+  .big { display:flex; gap:14px; flex-wrap:wrap; margin:18px 0 8px; }
+  .stat { border:1px solid var(--line); background:var(--panel); border-radius:10px; padding:12px 16px; min-width:150px; }
+  .stat b { display:block; font:700 26px/1.1 ui-monospace,Menlo,monospace; }
+  .stat span { color:var(--muted); font-size:12px; }
+  .card { border:1px solid var(--line); background:var(--panel); border-radius:12px;
+          padding:14px 16px; margin-bottom:10px; }
+  .card .t { font-weight:600; }
+  .card .m { color:var(--muted); font-size:12px; margin-top:2px; }
+  .row { display:flex; gap:18px; flex-wrap:wrap; margin-top:8px;
+         font:12px/1.6 ui-monospace,Menlo,monospace; color:#aab4c0; }
+  .row b { color:var(--text); }
+  .flag { font:600 11px/1 ui-monospace,Menlo,monospace; padding:3px 7px; border-radius:999px; }
+  .flag.no { background:#3d1418; color:#ff8b86; }
+  .flag.yes { background:#132b1a; color:#5fd47a; }
+  .flag.entry { background:#1f2a44; color:#8ab4ff; }
+  .quote { border-left:2px solid var(--line); padding-left:12px; color:#9aa5b1;
+           font:12px/1.6 ui-monospace,Menlo,monospace; margin:8px 0; }
+  .fix { border:1px solid #1b3557; background:#0f1c2e; border-radius:8px; padding:10px 12px;
+         color:#cfe3fb; margin:8px 0; }
+  details { border:1px solid var(--line); background:var(--panel); border-radius:10px;
+            padding:12px 14px; margin-bottom:8px; }
+  summary { cursor:pointer; font-weight:600; }
+  ol { margin:8px 0 0 18px; padding:0; } li { margin-bottom:8px; }
+  .listen { color:var(--muted); font-size:12px; }
+  .bars { margin:6px 0 4px; }
+  .barrow { display:grid; grid-template-columns:230px 1fr 44px; gap:10px; align-items:center;
+            font:12px/1.9 ui-monospace,Menlo,monospace; color:#aab4c0; }
+  .bt { background:#1a1f26; border-radius:4px; height:9px; display:block; overflow:hidden; }
+  .bf { display:block; height:9px; background:linear-gradient(90deg,#a371f7,#58a6ff); }
+  .bn { text-align:right; color:var(--text); }
+  .calc { border:1px solid #2b2140; background:#12161b; border-radius:12px; padding:16px 18px; margin:18px 0 8px; }
+  .calc-row { display:flex; gap:18px; flex-wrap:wrap; }
+  .calc-row label { display:flex; flex-direction:column; gap:6px; font:600 11px/1.4 ui-monospace,Menlo,monospace;
+                    letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .calc-row select, .calc-row input { background:#0b0d10; color:var(--text); border:1px solid var(--line);
+                    border-radius:8px; padding:8px 10px; font:15px/1.4 ui-sans-serif,system-ui,sans-serif; min-width:170px; }
+  .calc-grid { display:flex; gap:14px; flex-wrap:wrap; margin:16px 0 4px; }
+  .calc-grid .cell { border:1px solid var(--line); background:#0f1318; border-radius:10px; padding:10px 14px; min-width:150px; }
+  .calc-grid .n { font:700 22px/1.1 ui-monospace,Menlo,monospace; }
+  .calc-grid .n.bad { color:var(--red); } .calc-grid .n.mid { color:var(--green); }
+  .calc-grid .l { color:var(--muted); font-size:12px; }
+  .q { border:1px solid var(--line); background:var(--panel); border-radius:12px; padding:14px 16px; margin-bottom:10px; }
+  .q .qh { font-weight:600; margin-bottom:6px; }
+  .q textarea { width:100%; background:#0b0d10; color:var(--text); border:1px solid var(--line); border-radius:8px;
+                padding:10px; font:14px/1.5 ui-sans-serif,system-ui,sans-serif; margin-top:8px; resize:vertical; }
+  .btn { background:#1f6feb; color:#fff; border:0; border-radius:8px; padding:10px 16px; font:600 14px/1 ui-sans-serif,system-ui,sans-serif; cursor:pointer; }
+  .btn:hover { background:#2a7ff5; }
+  .say { border:1px solid #1b3557; background:#0f1c2e; color:#cfe3fb; border-radius:8px; padding:12px 14px; margin-top:10px; font-size:14px; }
+  footer { margin-top:40px; padding-top:18px; border-top:1px solid var(--line);
+           font:12px/1.7 ui-monospace,Menlo,monospace; color:#6f7b8a; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">the entry / junior pricing</div>
+  
+  <h1>The junior market is underpriced. Here is the number to ask for.</h1>
+  <p class="sub">Candidates with under a year of experience ask 6.1 LPA on average. The postings that want them publish a floor of 10 LPA. That is 3.9 lakh a year left on the table by the people with the least practice at asking, and the gap repeats at every band up to nine years. Set your years and your salary, and get the floor, the queue and the sentence.</p>
+
+  <div class="calc">
+    <div class="calc-row">
+      <label>Years of experience
+        <select id="yrs">
+          <option value="0 to 1">0 to 1</option>
+          <option value="2 to 3">2 to 3</option>
+          <option value="4 to 5">4 to 5</option>
+          <option value="6 to 8">6 to 8</option>
+          <option value="9 or more">9 or more</option>
+        </select>
+      </label>
+      <label>Your current salary, LPA
+        <input id="cur" type="number" min="0" step="0.5" value="6.1" inputmode="decimal">
+      </label>
+    </div>
+    <div class="calc-out" id="out"></div>
+  </div>
+
+  <h2>The queue you are joining</h2>
+  <table><thead><tr><th>experience the posting asks for</th><th>postings</th><th>applications per posting</th><th>published band, LPA</th><th>average ask, LPA</th><th>gap, LPA</th><th>candidates per posting</th></tr></thead><tbody><tr><td>0 to 1 yrs</td><td class='money'>2,205</td><td class='money'>98.4</td><td class='money'>10 to 16.9</td><td class='money'>6.1</td><td class='money'>3.9</td><td class='money'>14.42</td></tr><tr><td>2 to 3 yrs</td><td class='money'>17,704</td><td class='money'>22.1</td><td class='money'>12.7 to 21</td><td class='money'>9.5</td><td class='money'>3.2</td><td class='money'>1.24</td></tr><tr><td>4 to 5 yrs</td><td class='money'>32,941</td><td class='money'>7.9</td><td class='money'>16.6 to 26.9</td><td class='money'>13.7</td><td class='money'>2.9</td><td class='money'>0.59</td></tr><tr><td>6 to 8 yrs</td><td class='money'>28,459</td><td class='money'>5.4</td><td class='money'>23.1 to 34.5</td><td class='money'>20.5</td><td class='money'>2.6</td><td class='money'>0.39</td></tr><tr><td>9 or more yrs</td><td class='money'>14,406</td><td class='money'>6.4</td><td class='money'>35.1 to 49.1</td><td class='money'>35</td><td class='money'>0.1</td><td class='money'>1.08</td></tr></tbody></table>
+  <p class="sub">The fresher band is the crowded one: 2,205 postings asking for a year or less, 98.4 applications each, 31,789 candidates holding that band, 14.42 candidates for every posting. A 6 to 8 year posting takes 5.4 applications and has 0.39 candidates per posting. The flood is not the market. It is the bottom of it.</p>
+
+  <h2>Who actually hires at this level</h2>
+  <table><thead><tr><th>company</th><th>postings asking 1 yr or less</th><th>applications</th><th>shortlisted</th><th>recruiter touched</th><th>average band top</th></tr></thead><tbody><tr><td><b>Rholane Solutions</b></td><td class='money'>8</td><td class='money'>8,706</td><td class='money'>95.46%</td><td class='money'>95.5%</td><td class='money'>10 LPA</td></tr><tr><td><b>Deltakart Data</b></td><td class='money'>12</td><td class='money'>441</td><td class='money'>94.56%</td><td class='money'>98.2%</td><td class='money'>34.7 LPA</td></tr><tr><td><b>Galapulse</b></td><td class='money'>16</td><td class='money'>816</td><td class='money'>67.4%</td><td class='money'>70.6%</td><td class='money'>29.6 LPA</td></tr><tr><td><b>Pixamind Services</b></td><td class='money'>18</td><td class='money'>836</td><td class='money'>66.63%</td><td class='money'>70.9%</td><td class='money'>33.6 LPA</td></tr><tr><td><b>Fernzen Tech</b></td><td class='money'>1</td><td class='money'>69</td><td class='money'>62.32%</td><td class='money'>65.2%</td><td class='money'>14 LPA</td></tr><tr><td><b>Sumigen</b></td><td class='money'>12</td><td class='money'>501</td><td class='money'>61.08%</td><td class='money'>64.1%</td><td class='money'>30 LPA</td></tr><tr><td><b>Brighthub Retail</b></td><td class='money'>3</td><td class='money'>1,058</td><td class='money'>51.51%</td><td class='money'>53.2%</td><td class='money'>11.1 LPA</td></tr><tr><td><b>Emberly Infotech</b></td><td class='money'>3</td><td class='money'>230</td><td class='money'>21.3%</td><td class='money'>40.4%</td><td class='money'>6 LPA</td></tr><tr><td><b>Aerobit Innovations</b></td><td class='money'>2</td><td class='money'>136</td><td class='money'>19.12%</td><td class='money'>56.6%</td><td class='money'>6 LPA</td></tr><tr><td><b>Ravastone AI</b></td><td class='money'>2</td><td class='money'>314</td><td class='money'>19.11%</td><td class='money'>89.8%</td><td class='money'>21.9 LPA</td></tr><tr><td><b>Quillsphere Data</b></td><td class='money'>1</td><td class='money'>259</td><td class='money'>18.53%</td><td class='money'>87.6%</td><td class='money'>24 LPA</td></tr><tr><td><b>Emberwise Solutions</b></td><td class='money'>2</td><td class='money'>67</td><td class='money'>16.42%</td><td class='money'>67.2%</td><td class='money'>9 LPA</td></tr><tr><td><b>Solabyte Group</b></td><td class='money'>3</td><td class='money'>136</td><td class='money'>16.18%</td><td class='money'>63.2%</td><td class='money'>6 LPA</td></tr><tr><td><b>Elaranet Consulting</b></td><td class='money'>2</td><td class='money'>69</td><td class='money'>15.94%</td><td class='money'>34.8%</td><td class='money'>8.5 LPA</td></tr><tr><td><b>Orbitech</b></td><td class='money'>1</td><td class='money'>40</td><td class='money'>15%</td><td class='money'>55%</td><td class='money'>10 LPA</td></tr><tr><td><b>Heliomind Partners</b></td><td class='money'>2</td><td class='money'>76</td><td class='money'>14.47%</td><td class='money'>38.2%</td><td class='money'>13.5 LPA</td></tr></tbody></table>
+  <p class="sub">Read the rate with the volume. A 95% shortlist rate over 8,706 applications is a company marking a screening step, not choosing people. The ones worth the application are a small queue with a real share moved: 40 to 300 applications and 15 to 20% shortlisted is a person reading and deciding.</p>
+
+  <h2>What this page is not saying</h2>
+  <p class="sub">It does not say hirist hides pay. 96.6% of active postings publish a band, which is why this page can exist at all. It does not say every junior is underpaid: it says the average ask in a band sits below the published floor of the postings that want that band, by 3.9 LPA at the bottom and 0.1 LPA at the top. The gap closes as experience rises, which is exactly what you would expect if the problem is practice at asking rather than the market.</p>
+  <script>
+  (function () {
+    var bands = [{"label": "0 to 1", "postings": 2205, "avg_apps": 98.4, "floor_lpa": 10, "top_lpa": 16.9, "avg_ask_lpa": 6.1, "candidates": 31789, "candidates_per_posting": 14.42, "gap_lpa": 3.9}, {"label": "2 to 3", "postings": 17704, "avg_apps": 22.1, "floor_lpa": 12.7, "top_lpa": 21, "avg_ask_lpa": 9.5, "candidates": 21898, "candidates_per_posting": 1.24, "gap_lpa": 3.2}, {"label": "4 to 5", "postings": 32941, "avg_apps": 7.9, "floor_lpa": 16.6, "top_lpa": 26.9, "avg_ask_lpa": 13.7, "candidates": 19595, "candidates_per_posting": 0.59, "gap_lpa": 2.9}, {"label": "6 to 8", "postings": 28459, "avg_apps": 5.4, "floor_lpa": 23.1, "top_lpa": 34.5, "avg_ask_lpa": 20.5, "candidates": 11149, "candidates_per_posting": 0.39, "gap_lpa": 2.6}, {"label": "9 or more", "postings": 14406, "avg_apps": 6.4, "floor_lpa": 35.1, "top_lpa": 49.1, "avg_ask_lpa": 35, "candidates": 15569, "candidates_per_posting": 1.08, "gap_lpa": 0.1}];
+    var yrs = document.getElementById('yrs');
+    var cur = document.getElementById('cur');
+    var out = document.getElementById('out');
+    function money(v) { return (Math.round(v * 10) / 10).toFixed(1); }
+    function render() {
+      var b = bands.filter(function (x) { return x.label === yrs.value; })[0];
+      var you = parseFloat(cur.value || '0');
+      var ask = Math.round(b.floor_lpa + 1.5);
+      var sentence = 'I am at ' + money(you) + ' LPA on ' + b.label + ' years. The postings at this level publish a floor of ' +
+        b.floor_lpa + ' LPA and a top of ' + b.top_lpa + '. I am asking for ' + ask + ', which is inside the band you already published.';
+      out.innerHTML =
+        '<div class="calc-grid">' +
+        '<div class="cell"><div class="n">' + b.floor_lpa + ' to ' + b.top_lpa + '</div><div class="l">published band at ' + b.label + ' years, LPA</div></div>' +
+        '<div class="cell"><div class="n">' + b.candidates_per_posting + '</div><div class="l">candidates per posting at this level</div></div>' +
+        '<div class="cell"><div class="n">' + b.avg_apps + '</div><div class="l">applications on an average posting here</div></div>' +
+        '<div class="cell"><div class="n ' + (you < b.floor_lpa ? 'bad' : 'mid') + '">' + (you < b.floor_lpa ? money(b.floor_lpa - you) : '0.0') + '</div><div class="l">LPA below the floor you are currently at</div></div>' +
+        '</div>' +
+        '<div class="say"><b>Say this:</b> ' + sentence + '</div>';
+    }
+    yrs.addEventListener('change', render);
+    cur.addEventListener('input', render);
+    render();
+  })();
+  </script>
+  <div class="prov">Real hirist MCP data, pulled 2026-12-19T09:57:38Z. Tool: <code>run_sql</code> over active postings and candidate profiles grouped by experience band, plus companies hiring at one year or less. Saved as JSON in <code>data/</code> and rendered by <code>tools/build.py</code>. No model call and no key at page load.</div>
+  <footer><a href="index.html">labs</a> / <a href="https://bytetrooper.github.io/builds/">the five builds</a><br>Built by <a href="https://github.com/ByteTrooper/labs">labs</a>.
+  Jobs, skills, salaries and application outcomes are real hirist data. Company and institute names in that
+  dataset are fictional and are shown as they came back.</footer>
+</div>
+</body>
+</html>
