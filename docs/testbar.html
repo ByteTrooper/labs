@@ -126,7 +126,8 @@
     function score() {
       var p = data[job.value];
       var text = Array.prototype.slice.call(document.querySelectorAll('.ans')).map(function (t) { return t.value; }).join(' ').toLowerCase();
-      var hit = p.tokens.filter(function (t) { return new RegExp('(?<![a-z])' + t.replace(/[.*+?^${}()|[\]\]/g, '\$&') + '(?![a-z])').test(text); });
+      var clean = ' ' + text.replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+      var hit = p.tokens.filter(function (t) { return clean.indexOf(' ' + t + ' ') !== -1; });
       var missing = p.tokens.filter(function (t) { return hit.indexOf(t) === -1; });
       var words = text.trim() ? text.trim().split(/\s+/).length : 0;
       var hasNumber = /\d/.test(text);
