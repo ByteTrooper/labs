@@ -21,7 +21,7 @@
     {
      "category": "data",
      "jd_line": "Familiarity with database technologies, both relational (e.g., MySQL, PostgreSQL) and NoSQL (e.g., MongoDB, Cassandra)",
-     "question": "You would be doing this: \"Familiarity with database technologies, both relational (e.g., MySQL, PostgreSQL) and NoSQL (e.g., MongoDB, Cassandra)\". Given a table of 1.4 million applications, how do you find the postings nobody ever opened?",
+     "question": "You would be doing this: \"Familiarity with database technologies, both relational (e.g., MySQL, PostgreSQL) and NoSQL (e.g., MongoDB, Cassandra)\". Given a table of 1.4 million applications, how do you find the postings nobody has applied to?",
      "listen_for": "a group by, a filter on status, and a thought about the rows that never moved"
     },
     {
@@ -175,7 +175,7 @@
     {
      "category": "data",
      "jd_line": "Proficiency with Python and SQL",
-     "question": "You would be doing this: \"Proficiency with Python and SQL\". Given a table of 1.4 million applications, how do you find the postings nobody ever opened?",
+     "question": "You would be doing this: \"Proficiency with Python and SQL\". Given a table of 1.4 million applications, how do you find the postings nobody has applied to?",
      "listen_for": "a group by, a filter on status, and a thought about the rows that never moved"
     },
     {
@@ -234,7 +234,7 @@
     {
      "category": "data",
      "jd_line": "Data engineering : Extract and parse data from online and local data sources; Clean up data, audit data for accuracy, consistency and completeness.",
-     "question": "You would be doing this: \"Data engineering : Extract and parse data from online and local data sources; Clean up data, audit data for accuracy, consistency and ...\". Given a table of 1.4 million applications, how do you find the postings nobody ever opened?",
+     "question": "You would be doing this: \"Data engineering : Extract and parse data from online and local data sources; Clean up data, audit data for accuracy, consistency and ...\". Given a table of 1.4 million applications, how do you find the postings nobody has applied to?",
      "listen_for": "a group by, a filter on status, and a thought about the rows that never moved"
     },
     {
