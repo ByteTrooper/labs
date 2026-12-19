@@ -49,7 +49,7 @@ Of 5,472 companies with at least 50 applications each, **3,756 shortlisted nobod
 
 ## 5. The under-ask is at the bottom of the market, not the top
 
-| experience band | jobs | published band, LPA | candidates | average expected CTC, LPA |
+| experience band | postings with a published band | published band, LPA | candidates | average expected CTC, LPA |
 | --- | --- | --- | --- | --- |
 | 0 to 1 yrs | 2,090 | 10.1 to 17.0 | 31,789 | 6.1 |
 | 2 to 3 yrs | 17,137 | 12.6 to 20.9 | 21,898 | 9.5 |
@@ -57,7 +57,7 @@ Of 5,472 companies with at least 50 applications each, **3,756 shortlisted nobod
 | 6 to 8 yrs | 27,416 | 23.0 to 34.3 | 11,149 | 20.5 |
 | 9+ yrs | 13,829 | 34.8 to 48.8 | 15,569 | 35.0 |
 
-Juniors ask 6.1 against a floor of 10.1. Seniors ask 35.0 against a floor of 34.8. The gap closes with experience, so the negotiation problem is a junior problem.
+Juniors ask 6.1 against a floor of 10.1. 2,090 of the 2,205 postings at this level publish a band, so the floor is computed over those 2,090 and not over all 2,205; the same holds for every row here. Seniors ask 35.0 against a floor of 34.8. The gap closes with experience, so the negotiation problem is a junior problem.
 
 - Query: two aggregates, `jobs` by `min_experience_yrs` band and `candidates` by `total_experience_yrs` band, both averaging the salary columns.
 - Rows: 92,483 postings with a disclosed band, 100,000 candidates.
@@ -91,7 +91,7 @@ Juniors ask 6.1 against a floor of 10.1. Seniors ask 35.0 against a floor of 34.
 - Product: a skill gap table that says "add this one line and you move from the crowded column to the thin one".
 - Proxy warning, and this one matters: skills are exact strings on both sides. A candidate who does microservices work may simply not have typed "Microservices Architecture" into their profile. Treat the ratios as a vocabulary gap as much as a skills gap, and say so on the page.
 
-## 8. Legacy skills get shortlisted at twenty times the rate of the modern stack
+## 8. The highest shortlist rate is ORM at 24.75%, the lowest is SAP ERP at 0.05%
 
 Shortlist rate among postings that list the skill, with at least 300 such postings:
 
@@ -102,7 +102,7 @@ Shortlist rate among postings that list the skill, with at least 300 such postin
 - Rows: 1,413,004 applications across 95,715 postings.
 - Product: "where your skills actually get answered", a table no job board shows because job boards rank by demand, not by response.
 
-## 9. City changes your odds more than your resume does
+## 9. Shortlist rates vary by an order of magnitude across cities, and it is mostly which employers hire there
 
 | city | applications | shortlist rate | recruiter touched |
 | --- | --- | --- | --- |
@@ -115,7 +115,7 @@ Shortlist rate among postings that list the skill, with at least 300 such postin
 | Chennai | 103,190 | 0.53% | 22.8% |
 | Kolkata | 23,921 | 0.31% | 61.9% |
 
-Supply is just as lopsided: Delhi has 1,218 active jobs for 19,577 candidates who want Delhi, while Bengaluru has 31,942 jobs for 49,694 candidates.
+This is a correlation with employer mix, not a claim that a city changes your odds. Supply is just as lopsided: Delhi has 1,218 active jobs for 19,577 candidates who want Delhi, while Bengaluru has 31,942 jobs for 49,694 candidates.
 
 - Query: `applications` to `jobs` to `job_locations` to `cities`, `HAVING COUNT(*) > 20000`; supply side from `candidate_preferred_cities` against active `job_locations`.
 - Rows: 1,413,004 applications, 100,000 candidates.
@@ -150,4 +150,4 @@ Supply is just as lopsided: Delhi has 1,218 active jobs for 19,577 candidates wh
 
 ## Checked against what we already published
 
-No contradictions found. The 81.8% untouched, the 18.2% heard back, the 1.6% shortlisted, the 11.65 average applications and the 2,185 senior titles asking for three years or less all stand. The only number that needs care in the pitch is applications per posting: **average 11.65, median 4**. Say which one you mean.
+No contradictions found. The 81.8% untouched, the 18.2% heard back, the 1.6% shortlisted, the 11.65 average applications and the 2,185 senior or lead titles asking for three years or less all stand. The only number that needs care in the pitch is applications per posting: **average 11.65, median 4**. Say which one you mean.

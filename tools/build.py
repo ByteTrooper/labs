@@ -420,6 +420,7 @@ def build_junior():
   <h2>Who actually hires at this level</h2>
   <table><thead><tr><th>company</th><th>postings asking 1 yr or less</th><th>applications</th><th>shortlisted</th><th>recruiter touched</th><th>average band top</th></tr></thead><tbody>{emp}</tbody></table>
   <p class="sub">Read the rate with the volume. A 95% shortlist rate over 8,706 applications is a company marking a screening step, not choosing people. The ones worth the application are a small queue with a real share moved: 40 to 300 applications and 15 to 20% shortlisted is a person reading and deciding.</p>
+  <p class="sub">Names in the hirist dataset are fictional and are shown as they came back. The only real company names we hold anywhere are jobtruth's four employer boards.</p>
 
   <h2>What this page is not saying</h2>
   <p class="sub">It does not say hirist hides pay. 96.6% of active postings publish a band, which is why this page can exist at all. It does not say every junior is underpaid: it says the average ask in a band sits below the published floor of the postings that want that band, by 3.9 LPA at the bottom and 0.1 LPA at the top. The gap closes as experience rises, which is exactly what you would expect if the problem is practice at asking rather than the market.</p>"""
