@@ -325,7 +325,7 @@ def build_index():
     <p style="margin:6px 0 0" class="sub">{esc(d)}</p>
   </div>""" for f, t, d, tag in cards)
     body = f"""
-  <h1>Labs: five ideas, one screen each.</h1>
+  <h1>Labs: six ideas, one screen each.</h1>
   <p class="sub">These are separate from the five main builds. Each one is a single page over data already pulled from the hirist MCP, no server, no model call, no key. Any of them can be cut without touching the others.</p>
   {html_cards}"""
     (DOCS / "index.html").write_text(page(
