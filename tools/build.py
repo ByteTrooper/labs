@@ -393,7 +393,7 @@ def build_junior():
                                           "avg_ask_lpa", "candidates", "candidates_per_posting", "gap_lpa")} for b in bands])
     body = f"""
   <h1>The junior market is underpriced. Here is the number to ask for.</h1>
-  <p class="sub">Candidates with under a year of experience ask 6.1 LPA on average. The postings that want them publish a floor of {zero['floor_lpa']} LPA. That is {zero['gap_lpa']} lakh a year left on the table by the people with the least practice at asking, and the gap repeats at every band up to nine years. Set your years and your salary, and get the floor, the queue and the sentence.</p>
+  <p class="sub">Candidates with under a year of experience ask 6.1 LPA on average. The postings that want them publish a floor of {zero['floor_lpa']} LPA. That is {zero['gap_lpa']} lakh below a floor the employer has already published, so the band is not reaching the people with the least practice at asking, and the gap repeats at every band up to nine years. Set your years and your salary, and get the floor, the queue and the sentence.</p>
 
   <div class="calc">
     <div class="calc-row">
@@ -558,7 +558,7 @@ def build_index():
     answers = load("answers.json")
     junior = load("junior.json")
     cards = [
-        ("junior.html", "The junior pricing page", f"The band floor at your experience against what candidates there actually ask. {junior['bands'][0]['gap_lpa']} LPA left on the table at the bottom, and {junior['bands'][0]['candidates_per_posting']} candidates per posting. Set your years, get the number and the sentence.", "entry"),
+        ("junior.html", "The junior pricing page", f"The band floor at your experience against what candidates there actually ask. {junior['bands'][0]['gap_lpa']} LPA below the published floor at the bottom, and {junior['bands'][0]['candidates_per_posting']} candidates per posting. Set your years, get the number and the sentence.", "entry"),
         ("testbar.html", "Test me on the real job", "Pick a real posting, answer its own five questions, and get scored against the requirements that posting uses, with the words you never said listed back to you.", "start"),
         ("answers.html", "Who actually answers", f"{answers['summary']['five_plus']} of {answers['summary']['companies']:,} companies that took 50 or more applications shortlisted 5% or more. The employer half of the same argument.", ""),
         ("ghost.html", "Ghost check", f"{sum(1 for j in ghost['jobs'] if not j['moved'])} of 8 real postings never moved a single applicant. Days listed, applications, opened, shortlisted, rejected, on one screen.", ""),
